@@ -1,0 +1,26 @@
+cff-version: "1.2.0"
+message: "Please cite the manuscript using the information below."
+type: software
+title: "Unit-gradient rigidity beyond the first-order Sobolev hypothesis"
+authors:
+  - family-names: "Wu"
+    given-names: "Peiwei"
+    email: "z5682221@gmail.com"
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: "Peng"
+    given-names: "Qian"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+date-released: "2026-12-27"
+repository-code: "https://github.com/zxcipo753/unit-gradient-rigidity-beyond-sobolev"
+preferred-citation:
+  type: unpublished
+  title: "Unit-gradient rigidity beyond the first-order Sobolev hypothesis"
+  authors:
+    - family-names: "Wu"
+      given-names: "Peiwei"
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+    - family-names: "Peng"
+      given-names: "Qian"
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+  year: 2026
+  date-released: "2026-12-27"
