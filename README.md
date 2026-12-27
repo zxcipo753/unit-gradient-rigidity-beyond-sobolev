@@ -1,3 +1,5 @@
+Archive: https://doi.org/10.5281/zenodo.25679700 (Concept DOI: https://doi.org/10.5281/zenodo.25679699)
+
 # Unit-gradient rigidity beyond the first-order Sobolev hypothesis
 
 **Peiwei Wu and Qian Peng** · December 27, 2026  
