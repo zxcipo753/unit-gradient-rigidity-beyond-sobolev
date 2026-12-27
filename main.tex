@@ -17,25 +17,27 @@
 \widowpenalty=9000
 \clubpenalty=9000
 \title{Unit-gradient rigidity beyond the first-order Sobolev hypothesis}
-\author{Peiwei Wu\thanks{Corresponding author: z5682221@gmail.com.} \and Qian Peng}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
 \date{December 27, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Let \(v\) be a distributionally curl-free unit field on an open subset of
-\(\mathbb R^n\), \(n\ge2\), and put \(m=n-1\).
-We characterize local Lipschitz regularity outside locally finitely many
-point vortices by a vanishing critical oscillation and, equivalently,
-by smooth approximation with vanishing length defect weighted by Hessian minors.
-Each vortex determines the signed radial field on every convex neighborhood.
-The criteria are equivalent to \(W^{1,m}_{\rm loc}\) and follow from
-\(W^{m/q,q}_{\rm loc}\) for \(m<q\le m+2\). In dimension three this
-answers Ignat's Open Problem~2 and allows \(W^{1/2,4}_{\rm loc}\) in place of \(H^1\).
-For \(n\ge3\), let \(X\) be a fully symmetric Banach function space on \((0,1)\). The condition \(|Dv|\in X_{\rm loc}\) forces rigidity for all \(W^{1,1}_{\rm loc}\) solutions exactly when
-\(t^{-1/m}\notin X\). The Orlicz cutoff for \(r^m/(\log r)^\alpha\)
-is \(\alpha\le1\). Rescaled increments count the vortices.
-Distance functions give sharp counterexamples below the critical line,
-at the weak endpoint and upon omission of any minor order.
+Let \(v\) be a unit gradient on a smooth Riemannian manifold of dimension
+\(n\ge2\), and put \(m=n-1\). We characterize local Lipschitz regularity
+outside a locally finite set of signed distance singularities by a
+vanishing critical oscillation measured by parallel transport.
+Equivalent conditions are \(v\in W^{1,m}_{\rm loc}\) and smooth
+approximation with vanishing length defect weighted by Hessian minors
+of orders \(1\) through \(m\). Fractional regularity \(W^{m/q,q}_{\rm loc}\)
+suffices for \(m<q\le m+2\). In Euclidean dimension three this answers
+Ignat's Open Problem~2 and includes \(W^{1/2,4}_{\rm loc}\).
+Curvature produces a trace-free term in the entropy equations.
+A scalar Volterra equation for Jacobi fields and a projection estimate
+give a locally bounded source that disappears under rescaling.
+On each fixed metric we also characterize the symmetric function
+spaces of first derivatives that force rigidity. Rescaled increments
+count the singularities, and on complete manifolds we classify the
+possible configurations for a global real potential.
 \end{abstract}
 
 \section{The regularity problem}
@@ -55,108 +57,162 @@ asked whether an \(H^1\) unit gradient on a bounded open set is locally
 Lipschitz outside locally finitely many points and has the signed radial
 form on every convex neighborhood of each such point. We prove both
 conclusions. In fact a test involving only differences of the field suffices.
-To state it, put \(m=n-1\), \(p=m+2\) and \(s=m/p\). On each ball
-\(B\Subset U\) in the open set \(U\subset\mathbb R^n\), require
-\[
- \liminf_{\rho\downarrow0}\rho^{-m}
- \int_B \fint_{|h|<\rho}|v(x+h)-v(x)|^p\,dh\,dx=0. \tag{1}
-\]
-The sequence of radii may depend on the ball, but must work for its entire spatial integral.
 
-\subsection{Equivalent criteria}
-Throughout, \(U\subset\mathbb R^n\) is open and \(n\ge2\). Let
-\(v\in L^\infty(U;\mathbb R^n)\), \(|v|=1\) a.e., with
-\(\partial_i v_j=\partial_j v_i\) in distributions. We call such a field a closed unit field. No boundary
-condition or global potential is assumed. On each ball \(B\Subset U\)
-take a 1-Lipschitz potential \(u\) with \(Du=v\). To obtain it,
-mollify on a slightly larger ball, integrate the smooth closed fields
-with fixed value at the center and take a locally uniform limit.
-Potentials differ by constants on connected overlaps.
+The same test makes sense in a curved space once nearby vectors are
+compared by parallel transport. The local conclusion then uses
+geodesic distance, while the global picture depends on the geometry.
+For instance, distance from a point on the round sphere has a second
+singularity at the antipode.
 
-We use Euclidean norms and Lebesgue measure. Write \(A_{I,J}\) for the submatrix with rows \(I\) and columns \(J\) in increasing order. Put
-\[
- M_j(A)=\sum_{|I|=|J|=j}|\det A_{I,J}|,\qquad M_0=1,
- \qquad
- V_\rho(x)=\fint_{B_\rho(x)} |v(y)-v_{B_\rho(x)}|^2\,dy .
-\]
-The subscript on a field denotes its average. In particular
-\(V_\rho=1-|v_{B_\rho(x)}|^2\). For a ball \(B\) of radius \(R\)
-and a smooth scalar function \(f\) define
-\[
- {\cal E}_B(f)=\int_B \bigl|1-|Df|^2\bigr|\sum_{j=1}^m R^j M_j(D^2 f)\,dx . \tag{2}
-\]
-The powers of \(R\) put the summands in the same units under
-\(f(x)\mapsto f(x_0+Rx)/R\). For a fixed ball any fixed positive
-coefficients give the same zero criterion.
+\subsection{Local hypotheses and tests}
+Let \((M,g)\) be a nonempty smooth Riemannian manifold of dimension
+\(n\ge2\). Throughout the local results \(\Omega\) is open in the
+interior of \(M\), also when \(M\) has boundary. We impose no boundary
+condition and draw no conclusion about traces. The local results require no curvature sign, completeness,
+orientation or uniform lower bound on the injectivity radius. Write
+\(m=n-1,\ p=m+2=n+1\) and \(dx=d\mathrm{vol}_g(x)\).
+Suppose
+\begin{equation}\label{R1}
+u\in W^{1,1}_{\mathrm{loc}}(\Omega;\mathbb R),\qquad
+ v=\nabla_g u,\qquad |v|_g=1\quad\text{a.e.}
+\end{equation}
+We use the locally Lipschitz representative. For every piecewise
+smooth path \(\gamma\) in \(\Omega\) from \(x\) to \(y\), it satisfies
+\(\lvert u(x)-u(y)\rvert\le\operatorname{length}_g(\gamma)\). Indeed in a relatively
+compact coordinate patch the weak differential is bounded, and local
+mollification gives differentials of norm at most \(1+o(1)\) on smaller
+patches by uniform continuity of the metric. Integrate and pass to the
+limit. In particular we may compare values by \(d_g(x,y)\) whenever
+a minimizing segment stays in \(\Omega\).
+
+A \emph{test ball} \(B=B_R\) has compact closure in a slightly larger
+coordinate neighborhood in \(\Omega\). Take it sufficiently small that
+it is strongly convex, with smooth distance off the diagonal on a
+neighborhood of \(\overline B\times\overline B\), and the metric
+and geodesic flow are defined on a larger normal neighborhood for
+the short times used below. In particular take \(4R\) smaller than the
+injectivity radius at every point of \(\overline B\). Such balls form a
+basis. We can always shrink the upper bound for \(R\) locally. Write
+\(P_{yx}\) for parallel transport from \(y\) to \(x\) on the short
+minimizing geodesic. Define
+\begin{equation}\label{R2}
+V_\rho(x)=\inf_{a\in T_x M}\fint_{B_\rho(x)}|P_{yx}v(y)-a|^2\,dy,
+ \qquad J_\rho(x)=\fint_{B_\rho(x)} |P_{yx}v(y)-v(x)|^p\,dy .
+\end{equation}
+In particular \(V_\rho(x)=1-|\fint_{B_\rho(x)} P_{yx}v(y)\,dy|^2\). For an endomorphism
+\(A\) put \(M_j(A)=|\bigwedge^j A|_{\rm HS}\), \(M_0=1\). Thus \(M_j\)
+is the square root of the sum of squares of all order \(j\) minors in
+orthonormal frames. In fixed dimension one can equivalently sum their
+absolute values. We identify the covariant Hessian with an endomorphism.
 
 \begin{theorem}[Unit-gradient rigidity]\label{main}
-For a closed unit field \(v\) as above the following assertions are equivalent.
+For a solution of \eqref{R1} the following conditions are equivalent.
 \begin{enumerate}
-\setlength{\itemsep}{3pt}
-\item There is a relatively closed locally finite set \(\Sigma\subset U\).
-   The field has a locally Lipschitz representative on \(U\setminus\Sigma\).
-   For each \(P\in\Sigma\) a single sign \(\alpha_P\in\{-1,1\}\)
-   works on every open convex \(G\subset U\) containing \(P\), with
-   \[
-   G\cap\Sigma=\{P\},\qquad v(x)=\alpha_P\frac{x-P}{|x-P|}
-                           \quad(x\in G\setminus\{P\}).
-   \]
+\item The nondifferentiability set \(\Sigma\) of \(u\) is relatively closed
+   and locally finite. Off it \(u\in C^{1,1}_{\rm loc}\) and \(|v|=1\)
+   pointwise. For every \(P\in\Sigma\) there is one sign
+   \(\alpha_P\in\{-1,1\}\) such that on every strongly convex normal
+   neighborhood \(G\subset\Omega\) of \(P\),
+   \begin{equation}\label{R3}
+G\cap\Sigma=\{P\},\qquad u(x)=u(P)+\alpha_P d_g(P,x).
+\end{equation}
+   More generally this holds on every open normal star about \(P\)
+   contained in \(\Omega\) with minimizing radial segments. Here the
+   star is the diffeomorphic exponential image of a star-shaped open
+   neighborhood of zero in \(T_P M\).
 \item \(v\in W^{1,m}_{\rm loc}\).
-\item On every \(B\Subset U\),
-   \[
-        \liminf_{\rho\downarrow0}\rho^{-m}\int_B V_\rho(x)^{p/2}\,dx=0. \tag{3}
-   \]
-\item On every \(B\Subset U\) there are smooth real functions \(u_\nu\)
-   on \(B\) converging locally uniformly to \(u\) with
-   \({\cal E}_B(u_\nu)\to0\). All orders in (2) are tested on the same
-   functions. One may equivalently require \(|Du_\nu|\le1\) throughout.
+\item On each test ball,
+   \begin{equation}\label{R4}
+\liminf_{\rho\downarrow0}\rho^{-m}
+                \int_B V_\rho^{p/2}\,dx=0.
+\end{equation}
+\item On each test ball there are smooth functions \(f_l\to u\) locally
+   uniformly with
+   \begin{equation}\label{R5}
+\mathcal E_B(f_l)=
+       \int_B |1-|\nabla_g f_l|^2|
+             \sum_{j=1}^m R^j M_j(\nabla_g^2 f_l)\,dx\longrightarrow0.
+\end{equation}
+   One sequence must work for all orders. On a fixed ball the
+   weights \(R^j\) can be replaced by any fixed positive numbers. Equivalently the functions
+   can be required to satisfy \(|\nabla_g f_l|\le1\).
 \end{enumerate}
-Moreover the equivalent conditions give the endpoint estimate
-\[
- |\{x\in B_R: |Dv(x)|>\lambda\}|
-   \le C_n\min(R^n,\lambda^{-n}),\qquad B_{2R}\subset U,\quad\lambda>0, \tag{4}
-\]
-where \(|Dv|\) is the Frobenius norm. On \(\mathbb R^n\) the fields are
-exactly constants and signed point vortices.
+One may replace \(V_\rho^{p/2}\) by \(J_\rho\) or the liminf by a limit.
+The radii in \eqref{R4} may depend on the ball but must work for
+its entire spatial integral. Failure of rigidity implies a positive lower
+bound for the normalized integral at \emph{every} sufficiently small scale
+on some ball. Under any of these conditions \(\nabla v\) belongs to
+weak \(L^n_{\rm loc}\), with the estimate \eqref{R27}.
 \end{theorem}
 
-\begin{corollary}[Critical fractional regularity]\label{frac}
-Condition (1) is equivalent to the assertions of Theorem~\ref{main}.
-Each of the following local hypotheses, imposed on every \(B\Subset U\), suffices.
-\[
- \|\Delta_h v\|_{L^p(B)}=o(|h|^s)
- \qquad\text{or}\qquad
- v\in W^{m/q,q}(B)\quad\text{for some }m<q\le m+2,
-\]
-where \(\Delta_h v(x)=v(x+h)-v(x)\) and fractional Sobolev spaces
-are defined by the Slobodeckij seminorm.
-In particular the conclusion in dimension three holds under either
-\(H^1_{\rm loc}\) or \(W^{1/2,4}_{\rm loc}\).
-\end{corollary}
+All local conclusions hold equally for a measurable unit field with
+\(d(v^\flat)=0\) in distributions. In a coordinate ball, smooth the
+coefficients of the closed form on a slightly larger ball and integrate
+the smooth closed forms with fixed value at the center. A locally uniform
+limit is a primitive. Local primitives differ by constants on connected
+overlaps and glue on a normal star by simple connectivity. Read \eqref{R3} and
+\eqref{R5} in terms of such primitives.
 
-\begin{proof}
-The mean minimizes squared deviations. Jensen's inequality therefore gives
+\begin{theorem}[First derivatives on a fixed manifold]\label{dichotomy}
+Fix \(M\) as above. Let \(X\) be a rearrangement-invariant Banach
+function lattice on \((0,1)\), with \(L^\infty\subset X\subset L^1\).
+Assume either the membership implication \eqref{R32} or the norm comparison
+under submajorization for pairs in \(X\) specified in Section~\ref{spaces}.
+The following statements are equivalent.
+\begin{enumerate}
+\item On every open subset of the interior of \(M\), every solution of \eqref{R1} with
+  \(v\in W^{1,1}_{\rm loc}\) and \(F=|\nabla v|_{\rm HS}\in X_{\rm loc}\)
+  has the classification in Theorem~\ref{main}.
+\item \(t^{-1/m}\notin X\).
+\end{enumerate}
+Here \(X_{\rm loc}\) uses decreasing rearrangement with respect to
+normalized volume on each test ball.
+\end{theorem}
+This includes fully symmetric spaces, in particular the usual
+rearrangement-invariant Banach function norms with the Fatou property.
+The pair condition also allows spaces without the Fatou property.
+In dimension two the condition is automatic and \(W^{1,1}_{\rm loc}\)
+already suffices. For \(m>1\), failure of the criterion gives counterexamples
+near \emph{every} interior point of the prescribed manifold.
+
+\begin{corollary}[Fractional and Euclidean criteria]\label{frac}
+Each of the local assumptions
 \[
- V_\rho(x)^{p/2}\le J_\rho(v)(x),\qquad
- J_\rho(v)(x):=\fint_{|h|<\rho}|\Delta_h v(x)|^p\,dh .
+ v\in W^{m/q,q}_{\rm loc},\quad m<q\le m+2,
+ \qquad\text{or}\qquad
+ \|\Delta_h v\|_{L^p(K)}=o(|h|^{m/p})
 \]
-Thus (1) implies (3), while assertion 2 implies (1) by the translation
-estimate in Section~\ref{direct}. The little Besov condition in the
-first alternative immediately gives (1). In the second, use a slightly
-larger ball for the hypothesis. Since \(|\Delta_h v|\le2\), we have
+implies the conclusions of Theorem~\ref{main}. Here the first space
+uses the Slobodeckij seminorm. In the second test, in smooth local frames
+and coordinates, \(\Delta_h v(x)=v(x+h)-v(x)\) on every compact
+subpatch \(K\).
+
+In particular, on any open \(\Omega\subset\mathbb R^n\) the theorem
+applies to distributionally curl-free unit fields. Every ball \(B\Subset\Omega\) is admissible in the Euclidean
+tests. The increment condition reads
 \[
- \rho^{-m}\int_B J_\rho(v)\,dx
- \le C_n 2^{p-q}\int_{|h|<\rho}\int_B
- \frac{|\Delta_h v(x)|^q}{|h|^{n+m}}\,dx\,dh\longrightarrow0
+ \liminf_{\rho\downarrow0}\rho^{-m}
+ \int_B\fint_{|h|<\rho}|v(x+h)-v(x)|^p\,dh\,dx=0
+ \qquad(B\Subset\Omega).
 \]
-by absolute continuity of the integral. The \(H^1\) case follows
-directly from assertion 2 when \(n=3\).
-\end{proof}
+At each singularity \(P\) the same sign works on every open convex
+\(G\subset\Omega\) containing \(P\), and
+\[
+ G\cap\Sigma=\{P\},\qquad
+ v(x)=\alpha_P\frac{x-P}{|x-P|}\quad(x\in G\setminus\{P\}).
+\]
+In three dimensions either \(H^1_{\rm loc}\) or \(W^{1/2,4}_{\rm loc}\)
+suffices. On all of \(\mathbb R^n\) the only fields satisfying the
+equivalent conditions are constant fields and signed point vortices.
+\end{corollary}
+The translation estimates are in Section~\ref{direct}. Every open
+convex set is a normal star about each of its points. The whole-space
+assertion follows from the endpoint comparison in Section~\ref{rays}.
 
 \subsection{Relation to earlier work}
 In the plane one can rotate the field by a right angle to obtain a
 divergence-free unit field. The kinetic theorem of Jabin, Otto and
-Perthame \cite{JOP} is fundamental here. We use its gradient formulation
+Perthame \cite{JOP} is fundamental here. Its gradient formulation appears
 in \cite[Theorem~2]{BI}. De Lellis and Ignat \cite[Theorem~1]{DI}
 proved the planar regularity conclusion throughout \(1\le q\le3\)
 at differentiability \(1/q\). Their commutator estimate
@@ -182,786 +238,1009 @@ cannot satisfy their kinetic selection on that ball
 \cite[Remark~6 and Theorem~8]{BI}. This explains why a global derivation
 of the planar kinetic equation would give too strong a conclusion.
 
-\subsection{Strategy and further results}
-We separate points on full chords of maximal increase from the remaining
-open set. On a full chord, comparison with its two endpoints already gives
-differentiability. On the remaining set we prove that the trace-free part
-of the tangential Hessian vanishes in suitable pairings. This gives a
-kinetic equation precisely where the chord argument is unavailable.
+\subsection{The effect of curvature}
+Call a unit geodesic calibrated if the potential increases along it
+at unit speed. On a chord calibrated all the way to both ends of a
+ball, the endpoint values determine the gradient. Elsewhere the
+Euclidean argument makes the trace-free part of the transverse
+Hessian, or shear, vanish in suitable pairings. Appendix~\ref{flat}
+gives a direct proof by transport of adjugate coefficients.
+Shear can persist even for distance from a point in a curved space. In \(S^2\times\mathbb R\) along a
+spherical ray the two transverse eigenvalues are \(\cot r\) and \(1/r\),
+as follows from the two scalar Jacobi equations. Their difference is
+\(-r/3+O(r^3)\).
 
-The main difficulty is that (2) controls a minor only after multiplication
-by the length defect. The mass of the minor itself may be large near
-unit length. We test the coefficients of the adjugate polynomial on
-the graph \((x,Du_\nu(x),u_\nu(x))\). Two integrations by parts give a
-triangular transport system whose errors are bounded by (2) and a
-zeroth-order term. Where a full chord fails, we can translate a test
-until its support misses the limiting graph. Integrating back from
-this position eliminates the need for compactness of the individual
-minors. The ordering argument of Bochard and Ignat then identifies the
-possible singularities.
+The obstacle is already visible in \eqref{R5}. We control each minor only
+after multiplication by the length defect. At nearly unit length
+even a large minor may cost very little. We retain the potential as
+a height coordinate and transport differential forms along the
+geodesic flow. A purely vertical term in the transported test would
+require a determinant of order \(n\) when the length cutoff is
+differentiated. In Sections~\ref{transport}--\ref{volterra} we cancel
+this term by subtracting a horizontal volume form. Its coefficient
+solves a scalar Volterra equation. The trace-free condition gives
+one extra order of vanishing of the Jacobi kernel, so the estimate
+requires no derivatives of the test.
 
-The Sobolev implication \(2\Rightarrow1\) for \(n\ge3\) and the adjugate recurrence also occur in
-our unpublished work on magnetic boundary layers. We give the entire
-argument here. The estimates for weighted minors and the translation of
-tests allow the initial derivative hypothesis to be removed.
-Section~\ref{sharp} shows the necessity of each order in (2).
-Section~\ref{spaces} characterizes the fully symmetric spaces that
-suffice for rigidity. Section~\ref{count} identifies the limiting
-measure of the increments and bounds the number of centers in terms
-of the domain. Section~\ref{boundary} treats the limits of interior
-and boundary regularity.
+The resulting bound concerns a measure on the lifted graph.
+Section~\ref{projection} chooses the direction of transport separately
+at each point to bound the projection of this measure by volume.
+The entropy equations then have a bounded source. Sections~\ref{entropy}--\ref{rays}
+use strong compactness at small scales and separation of contact
+points to pass from flat limiting profiles to exact geodesic cones.
+
+Sections~\ref{spaces} and~\ref{tube} prove Theorem~\ref{dichotomy}
+by truncation and a family of tilted tubes. Section~\ref{count}
+distinguishes points from axes by the scaling of their increment
+measures. Section~\ref{global} treats visibility and complete manifolds,
+and Section~\ref{boundary} gives the limits of the regularity statement.
 
 \section{From oscillation to smooth approximation}\label{direct}
 \subsection{The direct implications}
-Assertion 1 implies 2. Near each point vortex \(|Dv|=\sqrt m/|x-P|\),
-which has locally integrable \(m\)-th power. The boundary term on
-excising a ball of radius \(t\) is \(O(t^{n-1})\), so there is no extra
-distributional derivative. Away from these points use local Lipschitz
-regularity.
 
-To prove \(2\Rightarrow3\), let \(\Delta_h v=v(\cdot+h)-v\) and work on a
-slightly larger ball. Approximate \(v\) there by smooth mollifications
-\(w\) of norm at most one. The segment estimate and the uniform bound
-give
+Near a center, in normal coordinates the distance is \(|x|\) and
 \[
- \int_B |\Delta_h(v-w)|^p
- \le 4^{p-m}|h|^m\int_{B'}|D(v-w)|^m
+ |\nabla v|=\sqrt m/r+O(r),\qquad r=d(P,x).
 \]
-for all small \(h\), with \(B\Subset B'\Subset U\). For fixed \(w\)
-the other contribution is \(O_w(|h|^p)\). Hence the increment criterion
-holds with a full limit, including \(m=1\).
-Indeed one first divides by \(|h|^m\) and sends \(h\) to zero,
-then lets \(w\to v\) in \(W^{1,m}(B')\). This proves assertion 3 by the variance bound in Corollary~\ref{frac}.
+Indeed \(g=I+O(r^2)\), \(\Gamma=O(r)\), and the Euclidean Hessian is
+the transverse projection divided by \(r\). Excision at radius \(r\)
+costs \(O(r^{n-1})\) in the weak first derivative of the bounded field.
+This proves \(1\Rightarrow2\).
 
-To prove \(3\Rightarrow4\), take \(u_\rho=u*\eta_\rho\) using a smooth
-nonnegative probability kernel supported in the unit ball before
-rescaling. Extend the potential to a slightly larger ball by matching its additive constant. For
-\(w=Du_\rho\) and \(A=Dw\) we have
+For \(2\Rightarrow3\) work in a smooth frame in a slightly larger patch.
+Replacing parallel comparison by component differences costs \(O(\rho)\)
+in amplitude. For the components \(W\) and bounded smooth mollifications
+\(W_l\), the segment estimate gives, uniformly for small coordinate shifts,
 \[
- |w|\le1,\quad 1-|w|^2\le C V_\rho,\qquad
- |A|\le C\rho^{-1} V_\rho^{1/2}.
+ \int_B|\Delta_h(W-W_l)|^p\le C|h|^m
+                       \int_{B'} |D(W-W_l)|^m,\qquad B\Subset B'.
 \]
-The length defect is a weighted variance bounded using the unweighted
-mean as competitor. For the second subtract that mean under the
-derivative of the kernel. Put \(X_\rho=\rho^{-m}V_\rho^{(m+2)/2}\).
-For \(1\le j\le m\),
-\[
- (1-|w|^2) M_j(A)\le C\rho^{-j}V_\rho^{(j+2)/2}
-       =C X_\rho^{j/m}V_\rho^{1-j/m}. \tag{5}
-\]
-H\"older's inequality, \(V_\rho\le1\) and (3) yield assertion 4 along a
-common sequence for this ball. The potentials converge uniformly.
+Use boundedness to remove \(p-m\) powers. The smooth part contributes
+\(O_l(|h|^p)\). Compare geodesic balls with coordinate balls of radius
+\(C\rho\), then let \(\rho\to0\) followed by \(l\to\infty\).
+This proves the full limit for \(J_\rho\), hence \eqref{R4} by Jensen.
+For the fractional assertion use \(|P_{yx}v(y)-v(x)|\le2\) to lower
+the power to \(q\). The normalized integral is bounded by a constant
+times the Gagliardo integral with kernel \(d(x,y)^{-n-m}\) restricted
+to \(d(x,y)<\rho\), which tends to zero. Smooth frame changes add
+only an integrable error since \(q>m\).
 
-In these implications the gain in regularity uses the equation. For
-example, without closedness, take the unit field
-\((\cos F(x_1),\sin F(x_1),0,\ldots,0)\) on a box, where
-\(F(t)=\sum_{j\ge1} b^{-\gamma j}\sin(2\pi b^j t)\), with integer
-\(b\ge2\) and \(s<\gamma<1\). Splitting the sum at
-\(b^j|h|=1\) gives \(C^\gamma\), hence (3). The Fourier coefficients
-of its phase derivative on the period grow like \(b^{(1-\gamma)j}\).
-Thus \(F\) cannot be locally \(W^{1,1}\) on the whole real line
-(periodicity would give an integrable derivative on a period). Local
-angle charts would recover this regularity from the unit field on a box
-containing a full period in its interior. This separates the ambient
-regularity assumptions. Within the closed unit class the theorem proves
-equivalence.
+For the little Besov condition, average the component increments
+over \(|h|\le C\rho\). Their integrated \(p\)-th powers are uniformly
+\(o(\rho^m)\) there, and the frame error contributes \(O(\rho^p)\).
+In each case \(V_\rho^{p/2}\le J_\rho\) by taking \(v(x)\) as
+competitor in \eqref{R2} and using Jensen's inequality.
 
-\subsection{Control of the excess length}
-We begin the converse implication. It will suffice to prove the
-classification on a single ball satisfying assertion 4, then extend
-the radial formula to convex neighborhoods.
-Fix such a ball \(B\) and write \(w_\nu=Du_\nu\), \(A_\nu=Dw_\nu\),
-\(q_\nu=(|w_\nu|^2-1)/2\). We first verify
-\[
-       w_\nu\longrightarrow v\ \text{in }L^2_{\rm loc},\qquad
-       \int_K |q_\nu|\sum_{j=0}^m M_j(A_\nu)\longrightarrow0
-                         \quad(K\Subset B). \tag{6}
-\]
-For 1-Lipschitz approximants weak convergence to a unit field already gives
-strong convergence. The following argument allows arbitrary smooth
-approximants in assertion 4.
+\subsection{Convolution in a variable metric}
 
-On a smaller ball \(B'\Subset B\) put
-\(G(z)=(|z|-1)_+^2z/|z|\), set to zero for \(|z|\le1\).
-Since \(|DG(z)|\le C\bigl|1-|z|^2\bigr|\), the first-order term in (2) and
-Poincar\'e's inequality give
-\(\|G(w_\nu)-c_\nu\|_{L^1(B')}\to0\), where \(c_\nu=(G(w_\nu))_{B'}\).
-If \(|c_\nu|\ge d>0\) on a subsequence, then
+For \(3\Rightarrow4\) use ordinary coordinate convolution
+\(f_\epsilon=u*\eta_\epsilon\) with a nonnegative smooth even unit-mass
+kernel supported in the coordinate unit ball before rescaling. Choose
+\(\epsilon=c_B\rho\) so its translates fit in \(B_\rho(x)\). Write
+\(b(y)=du(y)\) in coordinates and \(\bar b=df_\epsilon(x)\).
+The weighted variance of \(b\) is at most \(C(V_\rho+\rho^2)\), by
+using the minimizing vector in \eqref{R2} lowered at \(x\) as a constant
+competitor. The same estimate holds for the unweighted mean square
+deviation from that competitor over the coordinate convolution ball.
+The change in the transport matrix and the metric is \(O(\rho)\).
+Subtract this constant when differentiating the kernel. With
+\(W=V_\rho+\rho^2\) we obtain
+\begin{equation}\label{R6}
+|\nabla^2 f_\epsilon|\le C\rho^{-1}W^{1/2},\qquad
+ \big|1-|df_\epsilon|_g^2\big|\le CW,\qquad
+ |df_\epsilon|_g^2\le 1+C\rho^2.
+\end{equation}
+For the last two bounds expand \(H(y,b)=g^{ij}(y)b_i b_j\) around
+\((x,\bar b)\) and average. Both linear terms vanish. The second-order
+remainder is bounded in absolute value by
+\(C(|y-x|^2+|b-\bar b|^2)\), and from below by
+\(c|b-\bar b|^2-C|y-x|^2\) by uniform positivity in the fiber.
+The average of \(H(y,b(y))\) is one. This proves \eqref{R6}, including the
+uniform upper bound needed to divide \(f_\epsilon\) by
+\((1+C\rho^2)^{1/2}\) if desired. For \(1\le j\le m\) the weighted
+term is bounded up to constants by
 \[
- \left|z-(1+\sqrt{|c_\nu|})\frac{c_\nu}{|c_\nu|}\right|\le C_d|G(z)-c_\nu| .
+ \rho^{-j}W^{(j+2)/2}=(\rho^{-m}W^{p/2})^{j/m} W^{1-j/m}.
 \]
-For \(|z|>1\) compare the radii by the difference of square roots and
-the directions by \(2|G(z)-c_\nu|/|c_\nu|\). For \(|z|\le1\) use
-\(2+\sqrt{|c_\nu|}\le C_d|c_\nu|\). Thus \(w_\nu\) is close in \(L^1(B')\)
-to constants of norm at least \(1+\sqrt d\). Its distributional limit
-is \(Du=v\), which is impossible (test first with a function of integral
-one to obtain convergence of the constants).
-Hence \(c_\nu\to0\) and \(\|(|w_\nu|-1)_+\|_{L^2(B')}\to0\).
-Weak \(L^2\) convergence and
-\(\limsup_\nu\|w_\nu\|_2\le |B'|^{1/2}=\|v\|_2\)
-prove the strong convergence. This supplies the order zero term of (6).
+Since \(0\le V_\rho\le1\) and \(p-m=2\), along the sequence
+of \eqref{R4} we have
+\[
+ \rho^{-m}\int_B W^{p/2}\,dx
+ \le C\rho^{-m}\int_B V_\rho^{p/2}\,dx+C|B|\rho^2\longrightarrow0 .
+\]
+This gives \eqref{R5} directly for \(j=m\) and by H\"older's
+inequality for \(j<m\), since \(\int_B W\,dx\) stays bounded.
+The functions converge uniformly.
 
-\subsection{The open set where full chords fail}
-For \(n\ge3\) let \(D\) be the set of \(x\in B\) for which some
-\(z\in S^{n-1}\) satisfies
-\[
- u(x+a z)=u(x)+a\qquad\text{for every }a\in\mathbb R
- \text{ with }x+a z\in B .
-\]
-Put \(O=B\setminus D\).
-Compactness of the sphere and continuity of \(u\) make \(D\) relatively
-closed. At any point of \(D\), the potential \(u\) is differentiable with gradient \(z\).
-Indeed for \(x\pm t z\in B\), \(t>0\), the 1-Lipschitz inequalities
-using the two endpoints give
-\[
- |u(x+b)-u(x)-z\cdot b|\le C|b|^2/t \quad (|b|<t/2).
-\]
-In particular the direction is unique. If \(n=2\), take \(O=B\)
-throughout. In that case the tangential space has dimension one,
-so the trace-free part of any tangential symmetric matrix vanishes
-automatically.
+\subsection{Removing the bound on the approximating gradients}
 
-\section{Transport of Hessian minors}\label{transport}
-We work in \(n\ge3\). The aim is to prove that on \(O\) the
-trace-free tangential part of \(A_\nu\) tends to zero when paired
-with smooth functions of position, gradient and potential.
-A derivative along \(w_\nu\) brings in a quadratic Hessian term. For
-minors of order \(r\) this will produce minors of order \(r+1\),
-and a cofactor cancellation will stop the process at \(r=m\).
-
-\subsection{A residual estimate}
-We suppress the index \(\nu\) on smooth quantities. Thus \(q\) now denotes the signed length defect. Write
-\(f=u_\nu\), \(h=\operatorname{tr} A\), \(\beta=Aw=\nabla q\), and set
+For the converse fix a test ball satisfying \eqref{R5} and write
+\(w_l=\nabla f_l,\ r_l=|w_l|,\ A_l=\nabla w_l,\ q_l=(r_l^2-1)/2\).
+We will use
+\begin{equation}\label{R7}
+w_l\longrightarrow v\ \text{in }L^2_{\rm loc},\qquad
+ \int_K |q_l|\sum_{j=0}^m M_j(A_l)\longrightarrow0
+                      \qquad(K\Subset B).
+\end{equation}
+Here is the argument for approximants without a gradient bound.
+On a smaller connected coordinate ball set
+\(a_l=(r_l-1)_+^2,\ Y_l=a_l w_l/r_l\), extended by zero for \(r_l\le1\).
+Their covariant first derivatives have norm at most \(C|q_l||A_l|\).
+Poincaré gives \(a_l-c_l\to0\) in \(L^1\) for their scalar means
+\(c_l=\fint a_l\). If \(c_l\ge d>0\) on a subsequence, take
+\(c_l\to c\in[d,\infty]\). Then \(Y_l/c_l\) is bounded in coordinate
+\(W^{1,1}\) by the connection formula, and along a subsequence converges
+in \(L^1\) to a field of norm one. But
 \[
- \Phi[f]\big(x\big)=\Phi(x,w(x),f(x)),\qquad
- L=z\cdot\nabla_x+\partial_t\quad\text{on }(x,z,t)\in B\times\mathbb R^n\times\mathbb R .
+ \left\|\frac{w_l}{1+\sqrt{c_l}}-\frac{Y_l}{c_l}\right\|_{L^1}\to0 .
 \]
-All tests are smooth and compactly supported. Brackets will often be
-suppressed. A test independent of \(t\) may be cut off at large \(|t|\)
-on the spatial compact in question, since \(u_\nu\to u\) locally uniformly.
+On \(r_l>1\) compare the radii using
+\(|\sqrt{a_l/c_l}-1|\le |a_l/c_l-1|\), and the complementary set has
+volume tending to zero. The distributional limit of the first field
+is \(v/(1+\sqrt c)\), interpreted as zero for infinite \(c\), a
+contradiction. Thus \(c_l\to0\). The \(L^2\) norm of the excess above
+one tends to zero. Distributional convergence and the upper bound on
+the limiting norms now imply strong \(L^2\) convergence, giving the
+order zero term and proving \eqref{R7}.
 
-\begin{lemma}\label{resid}
-For an order \(r\) minor \(C=C(A)\), \(1\le r\le m-1\), let
-\(P_{ij}=\partial C/\partial A_{ij}\), taking the matrix variables as
-independent \emph{before} substituting the symmetric Hessian. We sum
-repeated differentiation and contraction indices. The colon denotes
-the Frobenius inner product. We claim
+\section{Transport of the weighted minors}\label{transport}
+We prove \(4\Rightarrow1\) in Sections~\ref{transport}--\ref{rays}.
+The first step is to encode minors by exterior products. This makes
+it possible to follow a test along a geodesic without differentiating
+a Hessian. The extra real coordinate records equality in the length
+inequality.
+
+\subsection{The lifted graph}
+
+Orient the ball locally. Work on \(N=SB\times\mathbb R\), with points
+\((x,z,t)\), \(|z|=1\). A tangent vector has components
+\((h,k,\tau)\), the base velocity, the covariant derivative of \(z\)
+along it, and the height velocity. Thus \(k\perp z\). Write
 \[
- \left|\int_B \big[C\, (L\Phi)[f]+(h C-P:A^2)\Phi[f]\big]\,dx\right|
- \le C_\Phi\int_K |q|\sum_{j=0}^{r+1}M_j(A)\,dx. \tag{7}
+ \alpha(h,k,\tau)=\langle z,h\rangle,\quad
+ X=(z,0,0),\quad G=X+\partial_t,\quad \Psi_s=\mathrm{Flow}_s(G).
 \]
-Here \(K\Subset B\) contains the spatial projection of the support. The constant
-can be taken uniform for tests in a fixed compact set with bounded
-\(C^2\) norms. The bounds on \(z\) apply only on the test support.
+The base follows the unit geodesic and the height increases by \(s\).
+The transverse bundle is
+\(\mathcal H=\ker\alpha\cap\ker dt=z^\perp\oplus z^\perp\).
+Forms on it are extended by zero on \(X,\partial_t\) in each slot.
+The vertical subspace is \(\mathcal V=\{(0,k,0)\}\).
+In normal coordinates at the base point,
+\(d\alpha((h,k,\tau),(h',k',\tau'))=\langle k,h'\rangle-\langle k',h\rangle\).
+In particular \(d\alpha\) is symplectic on \(\mathcal H\),
+and \(\alpha,dt,\mathcal H\) are preserved by the flow.
+
+Fix a smooth cutoff \(\chi\) supported in \(1/2<r<2\), equal to one
+near 1. Suppress \(l\) temporarily. On this annulus put
+\[
+ j(x)=(x,w/r,f),\qquad
+ T_l(\varphi)=\int_B\chi(r)\, j^*(\alpha\wedge\varphi)
+\]
+for a smooth compactly supported transverse \(m\)-form. All expressions
+with cutoff are extended by zero. With \(\Pi_z=I-z\otimes z\),
+\begin{equation}\label{R8}
+Dj(h)=(h,\Pi_z A h/r,df(h)),\quad
+ j^*\alpha=df/r,\quad j^*(dt-\alpha)=(r-1)j^*\alpha,\quad
+ j^*d\alpha=-dr/r\wedge j^*\alpha.
+\end{equation}
+An \(n\)-form pulled back here costs at most
+\(C\sum_{j=0}^m M_j(A)\) in density. Indeed each vertical covector
+supplies a row combination of \(A\), wedge products give minors, and
+there are only \(m\) independent vertical covectors. Horizontal and
+height factors are bounded. An extra \(dr=\langle z,A\,\cdot\rangle\)
+also contributes a row, so then we must have at most \(m-1\) other
+vertical factors.
+
+\begin{lemma}[Transport]\label{translemma}
+For every compactly supported smooth transverse
+\(m\)-form \(\beta\) with \(\beta|_{\mathcal V}=0\),
+\begin{equation}\label{R9}
+T_l(\mathcal L_G\beta)\longrightarrow0.
+\end{equation}
+No mass bound for \(T_l\) is assumed.
 \end{lemma}
 \begin{proof}
-For a smooth gradient, ordinary differentiation gives
+Integrate \(d(\chi(r)j^*\beta)\). The cutoff derivative
+is supported away from \(1\), and \(\beta\) has no all-vertical term.
+Thus the preceding count and \eqref{R7} give \(\int\chi j^*d\beta=o(1)\).
+The full exterior derivative splits as
 \[
- (w\cdot\nabla)A=D^2 q-A^2,\qquad
- w\cdot\nabla\Phi[f]=(L\Phi)[f]+\beta_i\Phi_{z_i}[f]+2q\Phi_t[f].
+ d\beta=\alpha\wedge\mathcal L_G\beta+
+    (dt-\alpha)\wedge\mathcal L_{\partial_t}\beta+d_{\mathcal H}\beta,
 \]
-Both divergences of \(P\) vanish,
-\(\partial_jP_{ij}=0\) and \(\partial_iP_{ij}=0\).
-For the first identity expand the determinant in a fixed row.
-Differentiating a remaining row gives two terms of opposite sign for
-each interchange of its column and the removed column, since mixed
-derivatives commute. For the second apply the same argument to the
-transpose minor, using \(A=A^T=D^2 f\).
+where the last term is the transverse part. This follows by contraction
+with \(G,\partial_t\), since these commute and annihilate \(\beta\) by
+insertion. The middle term costs \(o(1)\) by \eqref{R8}.
 
-Integrate \(\operatorname{div}(w C\Phi[f])\). In the resulting term
-\(-P_{ij}\partial_j\beta_i\,\Phi[f]\) integrate by parts once.
-The integral inside the absolute value in (7) equals
-\[
- \int_B (\beta_i G_i-2q C\Phi_t)\,dx
-     =-\int_B q\,(\partial_iG_i+2 C\Phi_t)\,dx, \tag{8}
-\]
-where every test derivative is evaluated at \((x,w,f)\) and
-\[
- G_i=P_{ij}(\Phi_{x_j}+w_j\Phi_t)+B_{ik}\Phi_{z_k},\qquad
- B_{ik}=P_{ij}A_{kj}-C\delta_{ik}.
-\]
-There is no third derivative in the last integral. In fact
-\[
- \partial_i B_{ik}=P_{ij}\partial_i A_{kj}-\partial_k C
-                  =P_{ij}\partial_k A_{ij}-\partial_k C=0.
-\]
-To see all the remaining contractions, set \(T_j=\partial_{x_j}+z_j\partial_t\)
-on the test variables. Evaluating at \((x,w,f)\) after differentiation gives
-\[
-\begin{aligned}
- \partial_iG_i={}& P_{ij}T_iT_j\Phi+rC\Phi_t
-      +P_{ij}A_{\ell i}T_j\Phi_{z_\ell}\\
- &{}+B_{ik}T_i\Phi_{z_k}+B_{ik}A_{\ell i}\Phi_{z_k z_\ell}.
-\end{aligned}
-\]
-Here \(P\) consists of signed minors of order \(r-1\), with zeros allowed.
-  The contractions \(P_{ij}A_{kj}\) and \(P_{ij}A_{\ell i}\)
-  (sum in \(j\) and \(i\), respectively) replace one row or one column
-  in \(C\), using symmetry in the column case.
-  Differentiating \(w_j\) gives \(P:A^T=rC\).
-The only possible order \(r+1\) contraction comes from differentiating
-  \(\Phi_{z_k}\) in the field variable. If \(C=\det A_{I,J}\), it is
-  \[
-    \sum_i B_{ik}A_{\ell i}
-      =-\det\begin{pmatrix} A_{I,J}& A_{I,\ell}\\
-                              A_{k,J}& A_{k\ell}\end{pmatrix}. \tag{9}
-  \]
-  Expansion in the last row and column proves the formula, also for
-  repeated rows or columns.
-
-All remaining factors are bounded on the test support. This proves (7).
+Write \(d_{\mathcal H}\beta=d\alpha\wedge\lambda\) for a smooth
+transverse \((m-1)\)-form. To see existence, let \(L\) be wedge with
+\(d\alpha\) on the \(2m\)-space and \(\Lambda=L^*\) in paired orthonormal
+coordinates. On degree \(k\), \(\Lambda L-L\Lambda=(m-k)I\), obtained
+by counting empty and double-occupied coordinate pairs on each basis
+monomial. Hence \(\|L\eta\|^2=\|\Lambda\eta\|^2+\|\eta\|^2\) at degree
+\(m-1\). The dimensions of the source and target there agree, so the
+inverse exists and depends smoothly on the base point. Now take a
+smooth \(\kappa\) supported in \(1/2<r<2\) equal to \(\log r\) near 1.
+In the integral of \(-\chi\,dr/r\wedge j^*(\alpha\wedge\lambda)\)
+replace \(\chi\,dr/r\) by \(d\kappa(r)\). The difference costs \(o(1)\)
+by the count with \(dr\), since it is away from 1. Integrating by parts
+leaves \(\kappa(r)j^*d(\alpha\wedge\lambda)\), which costs \(o(1)\)
+by \(|\kappa|\le C|q|\). This proves \eqref{R9}. In particular taking one more
+derivative of a smoothed Hessian was unnecessary.
 \end{proof}
 
-\subsection{The adjugate recurrence}
-To remove the trace term at every order we use the same matrix
-test against all coefficients of one polynomial.
+\subsection{Volume and shear}
+
+We now isolate the two tests that enter the entropy equations.
+One records volume and the other pairs with the shear. Let \(\nu\)
+be the horizontal transverse volume form, so
+\(\alpha\wedge\nu\) is the pullback of the base volume. A symmetric
+trace-free endomorphism \(S(x,z,t)\) of \(z^\perp\) defines a transverse
+\(m\)-form
+\[
+ \varphi_S((h_i,k_i)_{i=1}^m)
+   =\left.\frac{d}{d\epsilon}\right|_0
+                   \mathrm{vol}_{z^\perp}(h_i+\epsilon S k_i)_{i=1}^m .
+\]
+Use the orientation with \(z\) first, and extend \(S\) by zero on \(z\).
+For smooth compactly supported tests \(a,S\) we have
+\begin{equation}\label{R10}
+\begin{split}
+ T_l(a\nu)&\longrightarrow \int a\,d\mu,\qquad
+    \mu=(x\mapsto(x,v(x),u(x)))_\#(dx|_B),\\
+ T_l(\varphi_S)&=\int_B\frac{\chi(r_l)}{r_l}\,
+                   S(x,w_l/r_l,f_l): A_l\,dx .
+ \end{split}
+\end{equation}
+The first limit follows from \eqref{R7}. For the second formula
+evaluate on a basis starting with \(z=w_l/r_l\). The factor \(\alpha\)
+selects the first vector. On the remaining vectors \eqref{R8} gives
+the derivative at zero of
+\(\det(I+\epsilon S\Pi_z A_l|_{z^\perp}/r_l)\),
+which is \(S:A_l/r_l\) by symmetry. The graph of the \emph{height}
+\(\mathcal G=\{(x,z,t):t=u(x)\}\) is closed in \(N\). A compactly
+supported test away from \(\mathcal G\) pairs to zero for all large \(l\).
+The measure \(\mu\) uses a measurable representative on a full measure
+set only.
+
+\section{A Jacobi field correction for transported tests}\label{volterra}
+A test supported away from the height graph eventually gives zero,
+irrespective of the size of the minors. We therefore transport each
+test until it leaves the graph. To use Lemma~\ref{translemma} we must
+maintain the vanishing of its restriction to vertical vectors all
+along the orbit.
+
+For \(q\in N\) let \(T_\sigma(q)\) be the first exit time of
+\(\Psi_{\sigma s}q\) from the ball in sign \(\sigma=\pm1,\ s>0\).
+These times are bounded by \(L_0=2R\). Indeed a longer segment would
+still be minimizing at a length just above \(2R\), exceeding the ball's
+diameter. All flow statements use the interval up to first exit.
+Define the open sets
+\[
+ W_\sigma=\{q:\ \Psi_{\sigma s}q\notin\mathcal G
+                    \text{ for some }0<s<T_\sigma(q)\}.
+\]
+
+\begin{proposition}[One-sided bounds]\label{escape}
+On \(W_\sigma\) the second functional of \eqref{R10} has a distributional
+limit \(\mathcal S\), a tensor-valued measure satisfying
+\begin{equation}\label{R11}
+|\mathcal S|\le C_B P_\sigma,\qquad
+ P_\sigma(A)=\int d\mu(q')\int_0^{T_{-\sigma}(q')}
+                       {\bf1}_A(\Psi_{-\sigma s}q')\,ds .
+\end{equation}
+The same limit is meant on overlaps. It is supported on \(\mathcal G\).
+\end{proposition}
+
+In particular, the complement of \(\mathcal G\) is in both escape
+sets by continuity. Later we will test over points where every
+direction on the graph admits at least one escape.
+
+\begin{proof}
+We prove the local statement at any \(q\in W_\sigma\). Use a narrow
+flow tube with parameter \(s\) increasing in the chosen direction,
+\(q_s=\Psi_{\sigma(s-a)}q_a\). The other coordinates label points
+on a common height slice. Such coordinates exist along the entire
+short segment because the height is strictly monotone. Start slightly
+before \(q\), and end with a closed strip disjoint from the height
+graph, which is possible by the strict escape. Shrink the transverse
+patch so the tube has compact closure over \(B\). Take \(S\) supported
+in a small neighborhood of \(q\) inside this tube, before the final strip.
+
+Seek a transverse form with zero initial data satisfying
+\(\mathcal L_G\beta=\varphi_S-b\nu\), with scalar \(b\) still to be
+chosen. Before cutting off at the far end its value is
+\begin{equation}\label{R12}
+\beta(q_s)=\sigma\int_a^s
+    (D\Psi_{\sigma(t-s)}|_{q_s})^*
+               (\varphi_S-b\nu)(q_t)\,dt .
+\end{equation}
+Here the star is pullback on the indicated tangent spaces.
+To check the sign, pull back to the initial slice by
+\(F_s=\Psi_{\sigma(s-a)}\). Differentiation gives
+\[
+ \frac{d}{ds}F_s^*\beta
+ =\sigma F_s^*(\varphi_S-b\nu)
+ =\sigma F_s^*\mathcal L_G\beta .
+\]
+Thus either orientation gives the same prescribed Lie derivative.
+The common prefactor \(\sigma\) drops out when we require the
+vertical restriction to vanish.
+
+Evaluate \eqref{R12} on an oriented vertical frame at \(q_s\). In parallel
+orthonormal frames the linearized flow takes a vertical vector \(k\)
+to \((J k,\dot J k)\), where along the unit geodesic starting at
+\(q_s\)
+\[
+ J''+\mathcal R J=0,\qquad J(0)=0,\quad J'(0)=I,
+ \qquad \mathcal R h=R_g(h,z)z .
+\]
+This is the variational equation obtained by varying the initial
+velocity. Both \(J,\dot J\) are evaluated at the \emph{signed} time
+\(h=\sigma(t-s)\), and the dot is differentiation in that signed time.
 Write
 \[
- \det(I+\tau A)=\sum_{r=0}^n e_r(A)\tau^r,\qquad
- \operatorname{adj}(I+\tau A)=\sum_{r=0}^{m} C_r(A)\tau^r .
+ K(t,s)=\det J,\qquad
+ D(t,s)[S]=\left.\frac{d}{d\epsilon}\right|_0
+                         \det(J+\epsilon S\dot J).
 \]
-The entries of \(C_r\) are linear combinations of order \(r\) minors.
-For symmetric \(A\) one has
-\[
- h C_r-D C_r(A)[A^2]=e_{r+1}I+r C_{r+1}
-                 \quad (0\le r<m). \tag{10}
-\]
-Let \(a_1,\ldots,a_n\) be the eigenvalues of \(A\). On the \(i\)-th diagonal in an eigenbasis \(C_r\) is the elementary
-symmetric function of order \(r\) omitting \(a_i\). In its product with
-\(h\), subtracting the derivative removes the terms where the added
-variable repeats an existing one. What remains is
-\(a_i e_r(a_{\widehat i})+(r+1)e_{r+1}(a_{\widehat i})\).
-This is (10), with no division by eigenvalue differences.
+The condition \(\beta|_{\mathcal V}=0\) on each orbit is exactly
+\begin{equation}\label{R13}
+\int_a^s K(t,s)b(q_t)\,dt
+                =\int_a^s D(t,s)[S(q_t)]\,dt .
+\end{equation}
+The two kernels have smooth factorizations
+\begin{equation}\label{R14}
+K=h^m(1+O(h^2)),\qquad
+ D[S]=h^{m+1}D_0(t,s)[S]\quad(\operatorname{tr}S=0).
+\end{equation}
+Indeed \(J=h(I-h^2\mathcal R(0)/6+O(h^3))\),
+\(\dot J=I-h^2\mathcal R(0)/2+O(h^3)\).
+In \(D\) extract \(h^{m-1}\) from the unchanged columns. The constant
+coefficient in the remaining expression is \(\operatorname{tr}S\),
+the linear coefficient vanishes, and the quadratic coefficient for
+trace-free \(S\) is \(-\operatorname{tr}(S\mathcal R(0))/3\).
+Smooth division along the diagonal gives \eqref{R14}. Off it the determinant
+expressions are smooth without any matrix inversion. All required
+kernel derivatives are bounded uniformly on these short tubes,
+by compactness of the base and unit frames and smooth dependence
+of the flow. The scalar parameter \(t\) in \eqref{R12}--\eqref{R14} labels a point
+on the orbit, distinct from the height coordinate in \eqref{R8}.
 
-Let \(S(z)\) be any smooth symmetric matrix supported in an annulus about
-the sphere, with \(S(z)z=0\) and \(\operatorname{tr}S(z)=0\). Put
+Differentiate \eqref{R13} \(m+1\) times in \(s\), with the orbit fixed.
+Only the left side gives a boundary term. More explicitly, keeping
+each input at \(q_t\) fixed gives
 \[
- F_{r,\nu}(\Phi)=\int_B C_r(A_\nu):S(w_\nu)\,\Phi[u_\nu]\,dx .
+ (-\sigma)^m m!\,b(q_s)=
+     \int_a^s\!\left\{(\partial_s^{m+1}D)(t,s)[S(q_t)]
+          -(\partial_s^{m+1}K)(t,s)b(q_t)\right\}dt .
 \]
-Applying (7) componentwise to \(S_{ij}\Phi\), using \(LS_{ij}=0\),
-(10) and (6), gives
-\[
- F_{r,\nu}(L\Phi)+r F_{r+1,\nu}(\Phi)=o(1),\qquad 1\le r<m. \tag{11}
-\]
-The error is uniform on bounded test families as in (7). To close the system it remains to prove
-\[
-                          F_{m,\nu}(\Phi)=o(1). \tag{12}
-\]
+This is a Volterra equation of the second kind with
+nonzero diagonal coefficient. Successive substitution converges since
+the \(j\)-fold ordered integral is bounded by \(C^j L_0^j/j!\).
+It gives a smooth solution, also smooth in the orbit labels.
+For instance differentiating in a label gives the same equation with
+the differentiated kernel terms on the right, iteratively at every
+order. Time regularity follows by differentiation of the integrals.
+All lower derivatives of the original difference through order \(m\)
+vanish at \(a\), so \eqref{R13} follows. For clarity, the label derivatives can first be taken as difference
+quotients. They solve the same bounded integral equation with data
+converging uniformly on compact tubes, so the series bound gives
+convergence to the differentiated solution. The same iteration gives
+\begin{equation}\label{R15}
+|b(q_s)|\le C_B\int_a^s |S(q_t)|\,dt .
+\end{equation}
+The bound is uniform in the tube and uses no derivatives of \(S\).
+A test with nonzero trace would have a term of order \(h^{m-1}\)
+and this argument would differentiate the input.
 
-Write \(J=C_m=\operatorname{adj} A\). For \(i\ne k\),
-let \(D_{ikc}\) be the cofactor with row \(i\) and column \(c\) removed,
-including the sign \((-1)^{i+c}\), with row \(k\) of the original
-matrix replaced by \(\nabla q^T\) before taking that cofactor. Set
-\(D_{iic}=0\). Since \(\nabla q^T=w^TA\), multilinearity gives
-\[
-             D_{ikc}=w_k J_{ci}-w_i J_{ck}.
-\]
-Indeed the only surviving rows of the combination are \(k\) and
-\(i\). Reordering the row \(i\) into its usual position and changing
-the removed-row sign gives the minus sign. Therefore
-\[
-       J:S(w)=\frac{1}{|w|^2}
-                 \sum_{i,k,c}w_k S_{ic}(w)D_{ikc}
-\]
-on the annulus, by symmetry and \(S(w)w=0\). Extend the coefficients
-by zero near the origin. Expand a replaced determinant in its new
-row as \(\partial_j q\,H_j\). We have \(\partial_j H_j=0\) by the
-row cancellation above. With any smooth coefficient \(a(x,w,f)\)
-from the contraction and test, integration by parts gives
-\(-q H_j\partial_j(a[f])\) in the integral. The explicit \(x\) and
-\(t\) derivatives cost at most \(C|q|M_{m-1}\) on the support,
-and each \(H_j\partial_j w_b\) summed in \(j\) is a signed minor
-of order \(m\) or zero by row expansion. Equation (6) proves (12)
-uniformly for bounded test families. This also explains the last
-order in (2).
-
-\subsection{Translation away from the graph}
-Recall that \(x\in O\) precisely when for each \(z\in S^{n-1}\) there is
-an \(a_*\in\mathbb R\) such that
-\[
- x+a_*z\in B,\qquad u(x+a_*z)\ne u(x)+a_* . \tag{13}
-\]
-\begin{lemma}[Localization]\label{loc}
-For each fixed tangential trace-free test \(S\) as above,
-\[
-   F_{r,\nu}(\Phi)\longrightarrow0 \quad(1\le r\le m-1)
-   \quad\text{if the spatial support lies in } O=B\setminus D . \tag{14}
-\]
-\end{lemma}
-\begin{proof}
-First, a test away from \(|z|=1\) gives \(o(1)\) by (6), since on
-its support \(|q_\nu|\) is bounded below at evaluation. A test away from
-\(t=u(x)\) eventually gives zero by locally uniform convergence.
-Both statements apply on sufficiently small neighborhoods of individual
-points outside the indicated sets.
-
-Now fix \((x_0,z_0,u(x_0))\) over \(O\) with \(|z_0|=1\).
-Choose \(a_*\) as in (13). The entire segment from \(x_0\) to
-\(x_0+a_*z_0\) lies in \(B\). For a test supported sufficiently near
-the triple, let
-\[
-           \Phi_a(x,z,t)=\Phi(x-a z,z,t-a).
-\]
-All spatial supports for \(a\) between \(0\) and \(a_*\) stay in a
-common compact subset of \(B\), and the final support is disjoint
-from the graph by a positive margin. Define \(Y_{r,\nu}(a)=F_{r,\nu}(\Phi_a)\).
-As \(\partial_a\Phi_a=-L\Phi_a\), (11) gives
-\[
-  Y'_{r,\nu}(a)=rY_{r+1,\nu}(a)+o(1),\qquad Y_{r,\nu}(a_*)=0
-                      \quad\text{for large }\nu .
-\]
-The supports may cross \(D\), since (11) and (12) hold on all of \(B\).
-The translated tests have uniformly bounded \(C^2\) norms on the
-closed interval with endpoints \(0,a_*\). Hence for either sign of \(a_*\),
-\[
- \sup_a|Y_{r,\nu}(a)|\le |a_*|
- \left(r\sup_a|Y_{r+1,\nu}(a)|+o(1)\right).
-\]
-Starting with (12) and descending to \(r=1\) gives convergence to zero.
-A finite partition of unity on the original test support proves (14). No convergence of the individual minors on \(D\) has been used.
+The forms vanish before the input and on orbits missing its compact
+support. Multiply \eqref{R12} by a time cutoff equal to one up to the
+terminal strip and zero before the tube ends, and extend by zero.
+This preserves the vertical restriction. The derivative of the cutoff
+is supported off \(\mathcal G\). By \eqref{R9} and \eqref{R10} the limit of
+\(T_l(\varphi_S)\) is the integral of \(b\) times this cutoff against
+\(\mu\). For \(a\le t\le s\), the input \(q_t\) is reached from \(q_s\)
+by time \(-\sigma(s-t)\) before the first exit. Thus
+\eqref{R15} bounds the integral by \(C_B\int |S|\,dP_\sigma\).
+A nonnegative partition of unity on the support gives the same estimate
+on \(W_\sigma\), proving \eqref{R11} by the measure representation of a
+functional of order zero. Limits agree because the sequence was fixed.
+Local uniform convergence of heights gives the asserted support.
 \end{proof}
-Since \(C_1=h I-A\), the case \(r=1\) says that
+In flat space \(J=hI\), hence \(D[S]=h^{m-1}\operatorname{tr}S=0\).
+The correction \(b\) vanishes, and with it the shear on either escape
+set. Appendix~\ref{flat} obtains this conclusion by a triangular
+system of polynomial identities.
+
+\section{Projection along calibrated segments}\label{projection}
+
+A geodesic segment with \(u(\gamma(s))=u(\gamma(0))+s\) in its unit
+parameter will be called calibrated. For \(q=(x,z,u(x))\) let
+\(\ell_\sigma(q)\in[0,T_\sigma(q)]\) be the length of calibration
+in sign \(\sigma\), with the equality understood as
+\(u(\exp_x(\sigma s z))=u(x)+\sigma s\). Equality at one time implies
+it at all intermediate times by the length inequality. Endpoints at
+the boundary are read using continuity, or by supremum from within.
+On the height graph \(W_\sigma\) means \(\ell_\sigma<T_\sigma\).
+These lengths and the exit times are Borel, by testing the defining
+conditions at rational times before exit.
+
+Let \(D_B\) be the set of base points admitting a \emph{full} calibrated
+chord, that is, a direction with equality up to first exit in both
+signs. This set is relatively closed by compactness of the direction
+spheres and continuity on each compact interior subsegment. Put
+\(O=B\setminus D_B\). Over \(O\) the graph lies in \(W_+\cup W_-\).
+
+Here are two elementary bounds we will also need later. At a point
+calibrated both ways for length \(d>0\), put \(x_\pm=\exp_x(\pm d z)\).
+Then
+\begin{equation}\label{R16}
+u(x_+)-d_g(x_+,y)\le u(y)\le u(x_-)+d_g(x_-,y).
+\end{equation}
+Both supports agree at \(x\) and have differential \(z^\flat\) there,
+so \(u\) is differentiable and the direction is unique. In the fixed
+coordinates, for \(y\) near \(x\) this gives
+\begin{equation}\label{R17}
+|u(y)-u(x)-z^\flat(y-x)|\le C_B |y-x|^2/d
+                \quad (|y-x|\le c_B d,\ y\in B).
+\end{equation}
+Indeed the squared distance is smooth with bounded second derivatives,
+and first derivatives \(O(d)\) where the distance is comparable to \(d\).
+The chain rule for its square root gives the required Hessian bound.
+On a compact \(K\Subset B\), the map \(x\mapsto z(x)\) on the set of
+points with such a two-sided length \(d\) is \(C_K/d\)-Lipschitz,
+even if this set has empty interior. For two close centers at coordinate
+distance \(b\), compare their affine parts using \eqref{R17} on a coordinate
+ball of radius \(b\) around the first. The difference is \(O(b^2/d)\)
+there, so the slopes differ by \(O(b/d)\). For \(b\) larger than a
+fixed small multiple of \(d\) or of the coordinate margin use the
+uniform slope bound. Raising the index costs a bounded smooth change.
+In particular \(D_B\) consists of differentiability points of unit slope.
+
+\begin{proposition}[Projection estimate]\label{proj}
+Let \(\pi_x:N\to B\) denote the base projection.
+On each \(K\Subset O\) the measure of \eqref{R11}
+satisfies
+\begin{equation}\label{R18}
+(\pi_x)_\#(|\mathcal S|\!\restriction_{\pi_x^{-1}K})
+                           \le C_{B,K}\,dx|_K .
+\end{equation}
+In fact it is concentrated over points with a uniquely determined
+calibrated direction, up to a set of measure zero for \(|\mathcal S|\).
+\end{proposition}
+\begin{proof}
+Partition the graph over \(K\) by a choice of sign.
+If only one direction of time permits escape, choose that sign
+\(\sigma\). If both do, choose the sign of shorter calibration, with a
+fixed tie rule. On the chosen piece use \eqref{R11} for that sign. For a
+contribution from \(q'\) at time \(s>0\) to
+\(q=\Psi_{-\sigma s}q'\) on this piece, both points lie on the graph.
+Consequently \(s\le\ell_\sigma(q)\). In the two-escape case
+\(\ell_{-\sigma}(q)\ge s\). In the single-escape case it is at least
+\(\mathrm{dist}_g(K,\partial B)>0\). Thus in either case
+\(q\) is calibrated on \emph{both} sides up to \(c_K s\), where one can
+take \(c_K=\frac12\min(1,\mathrm{dist}_g(K,\partial B)/L_0)\).
+
+For fixed \(s\) and sign, all possible originating base points
+\(y=\pi_x(q')\) for target base points \(x\) in a Borel set \(A\subset K\)
+belong to the image of a subset of \(A\) under the map
 \[
-       \int_B A_\nu:S(w_\nu)\,\Phi[u_\nu]\,dx\longrightarrow0
-                \quad\text{over }O. \tag{15}
+                      x\longmapsto \exp_x(\sigma s z(x)).
 \]
-For \(n=2\) take \(O=B\) directly in (15). Every symmetric trace-free
-matrix tangent to a nonzero \(z\) in dimension two is zero, so this
-case needs no transport system.
+The map has Lipschitz constant bounded independently of \(s\).
+Indeed the direction has Lipschitz constant \(C_K/s\) on this subset,
+and the derivative of the exponential expression in the direction variable is \(O(s)\).
+One can use a smooth extension of the flow to a larger patch for these
+bounds. Volume of the image is at most \(C_{B,K}|A|\), by the elementary
+Lipschitz image bound, also for outer measure. The base marginal of
+\(\mu\) is exactly volume. Integrating in \(s\) up to \(L_0\) and
+summing the two signs gives \eqref{R18}. Points lacking two-sided calibration
+receive no mass since \(s=0\) has zero time measure. This step is the
+reason for selecting a side \emph{after} proving both local bounds \eqref{R11}.
+Using an arbitrary direction of escape could allow focusing with no
+uniform inverse estimate.
+\end{proof}
 
-\section{The kinetic equation and the geometry of the field}
-\subsection{A chain rule on the open set}
-We return to all dimensions \(n\ge2\).
-First we establish two product rules in the limit, for smooth
-\(a(x,z)\) compactly supported in \(O\times\mathbb R^n\).
-Since \(\beta_i=\partial_i q\), (6) gives
+For example, at distance \(r\) from the center of a Euclidean cone,
+motion by \(s\le r\) towards the center scales transverse volume by
+\((1-s/r)^m\). Motion away from it gives \((1+s/r)^m\), which has no
+uniform bound when \(s/r\) is large. The choice of the shorter
+calibrated side in the proof prevents precisely this loss.
+
+\section{Entropy equations with a bounded source}\label{entropy}
+
+Fix a smooth orthonormal frame \(e_1,\ldots,e_n\) over the ball.
+Let \(V=(\langle v,e_i\rangle)_i\) be the sphere-valued components.
+For a smooth real \(g_0\) on \(S^{n-1}\) write
+\(g_i=(\nabla_S g_0)_i\). On \(O\) we claim
+\begin{equation}\label{R19}
+\operatorname{div}_g\left(g_0(V)e_i-\frac1m g_i(V)v\right)=f_i,
+ \qquad \|f_i\|_{L^\infty(K)}\le C_{B,K}\|g_0\|_{C^2}
+                       \quad(K\Subset O).
+\end{equation}
+In dimension two there is no trace-free transverse part and the same
+calculation applies throughout \(B\).
+
+We detail the passage to \eqref{R19}, since multiplying a weak derivative by
+an arbitrary function of the limiting field would be unjustified.
+For smooth coefficients \(b(x,w)\) supported in a compact fiber
+annulus and compactly supported in \(x\), any contraction with \(A_l w_l\)
+has integral tending to zero. This follows by writing \(A_l w_l=\nabla q_l\)
+using symmetry, integrating by parts, and bounding by
+\(C_b\int |q_l|(1+|A_l|)\). In particular if \(a\) is a smooth scalar
+coefficient supported in the annulus and \(h_l=\operatorname{tr}A_l\),
+\begin{equation}\label{R20}
+h_l a(x,w_l)=
+  \operatorname{div}_g(a(x,w_l)w_l)-D_x^{\rm hor}a(x,w_l)[w_l]+o(1)
+                      \quad\text{in distributions}.
+\end{equation}
+Here the horizontal derivative holds the fiber vector parallel. The
+omitted term is \(-D_w a[A_l w_l]\), handled by the preceding argument
+after multiplication by a fixed spatial test. The first two terms
+pass to the limit by \eqref{R7}.
+
+Differentiate \(\chi(r_l)g_0(Z_l)\) along \(e_i\), using \(Z_l\)
+for the frame components of \(z_l=w_l/r_l\) on the annulus. The derivative
+of \(\chi\) gives \(o(1)\) by \eqref{R7}. Frame derivatives give an ordinary
+bounded term of size \(C\|g_0\|_{C^1}\). The remaining term is
 \[
- \int_B \beta_i a(x,w)\,dx
-   =-\int_B q(a_{x_i}+a_{z_k} A_{ki})\,dx=o(1).
+ \frac{\chi(r_l)}{r_l}\,
+       (\nabla_S g_0)(Z_l)\cdot A_l e_i ,
 \]
-Consequently, on writing \(\operatorname{div}(w\,a(x,w))\) and using
-symmetry, we get
+with the sphere gradient identified with a tangent vector in the frame.
+In this pairing project \(A_l\) to \(\Pi_{z_l} A_l\Pi_{z_l}\) and use
+\(h_l\) in place of the projected trace. The differences are smooth
+annular multiples of \(A_l w_l\). Split the projected tensor into trace
+and shear. Against a spatial test \(\psi\) supported over \(K\Subset O\)
+the shear term is exactly \eqref{R10} for the trace-free transverse projection
+of
+\(\psi\,\mathrm{sym}(\nabla_S g_0\otimes e_i)\), with a height cutoff
+equal to one on the relevant graphs. Its limit has absolute value
+at most \(C_{B,K}\|g_0\|_{C^1}\int|\psi|\,dx\) by \eqref{R18}.
+The trace term is \(h_l a/m\) with
+\(a=\chi(r_l)g_i(Z_l)/r_l\). Use \eqref{R20}. The horizontal derivative term
+is bounded by \(C\|g_0\|_{C^2}\). Adding the bounded term
+\(g_0(V)\operatorname{div}_g e_i\) proves \eqref{R19}, by duality with \(L^1\).
+Only fixed smooth tests were used before the limit in \(l\).
+
+\section{Strong compactness and the flat limits}\label{compact}
+A bounded source in \eqref{R19} becomes small on magnification. This observation
+alone does not preserve unit length, since a weak limit of unit vectors
+can lie inside the unit ball. We recover strong convergence by averaging
+the equations for smoothed hemisphere indicators.
+
+Fix \(x_j\to x_*\in O\) and \(\epsilon_j\downarrow0\). Take coordinates
+orthonormal at \(x_*\), with frame equal there to the coordinate frame.
+Use the notation
 \[
- \int_B h\,a(x,w)\,dx=-\int_B w\cdot\nabla_x a(x,w)\,dx+o(1)
-       \longrightarrow -\int_B v\cdot\nabla_x a(x,v)\,dx. \tag{16}
+ U_j(y)=\frac{u(x_j+\epsilon_j y)-u(x_j)}{\epsilon_j},
+ \qquad V_j(y)=V(x_j+\epsilon_j y).
 \]
-Here \(\nabla_x\) is the derivative with \(z\) fixed. The convergence
-uses (6). No multiplication of a distributional derivative of \(v\)
-by a discontinuous function occurs.
+On each fixed bounded set these are defined for all large \(j\).
+The potentials have a locally uniform subsequential limit \(U\)
+on \(\mathbb R^n\), of Lipschitz constant at most one. We show that
+along a further subsequence \(V_j\to\nabla U\) strongly in
+\(L^2_{\rm loc}\), and that \(U\) is either unit affine or a signed
+Euclidean point distance plus a constant.
 
-On an annulus containing the sphere put \(e=z/|z|\) and
-\(\Pi=I-e\otimes e\). In pairings with a smooth matrix function of
-\(w\) supported in the annulus times a spatial test in \(O\), we may
-replace \(A\) by \(h\Pi(w)/m\) up to \(o(1)\).
-Indeed, \(A-\Pi A\Pi\) and \(h-\operatorname{tr}(\Pi A\Pi)\)
-are linear combinations of components of \(Aw=\beta\) with smooth
-coefficients there. The remaining trace-free tangential part is tested
-by (15), since the orthogonal projection of a symmetric test \(H\)
-onto that part is
-\(\Pi H\Pi-\operatorname{tr}(\Pi H\Pi)\Pi/m\).
-An antisymmetric test pairs to zero.
+\subsection{Compactness by angular averaging}
 
-Let \(g\) be smooth on \(S^{n-1}\). Extend it radially near the sphere
-with a smooth cutoff in the annulus. Differentiate \(g(w_\nu)\), make
-the replacement above, then use (16) with a spatial test times the
-corresponding component of \(\Pi\nabla g\). More explicitly, for
-\(\psi\in C_c^\infty(O)\),
+In coordinates multiply \eqref{R19} by the volume density before rescaling.
+With \(E_i\) the constant Cartesian vectors, on each fixed compact set
+we obtain
+\begin{equation}\label{R21}
+\operatorname{div}\left(g_0(V_j)E_i-\frac1m g_i(V_j)V_j\right)
+                   =\operatorname{div} R_{i,j}+b_{i,j},
+\end{equation}
+where \(\|R_{i,j}\|_\infty\le o_j(1)\|g_0\|_{C^1}\) and
+\(\|b_{i,j}\|_\infty\le C\epsilon_j\|g_0\|_{C^2}\).
+Indeed the frame and volume coefficients converge uniformly to their
+values at the base point. We keep the error inside the divergence.
+
+Choose a smooth step \(H\), zero on \((-\infty,0]\), one on
+\([1,\infty)\), taking values in \([0,1]\). For a unit \(\xi\) and
+\(0<\delta<1/2\) use \(g_0(z)=H(z\cdot\xi/\delta)\).
+Let \(Q_\xi=I-\xi\otimes\xi\). The identity
+\begin{equation}\label{R22}
+Q_\xi\nabla_S g_0(z)=-d H'(d)\,Q_\xi z,\qquad d=z\cdot\xi/\delta
+\end{equation}
+bounds this projection uniformly and confines it to
+\(0<z\cdot\xi<\delta\), a set of spherical \(\xi\)-measure \(O_n(\delta)\)
+for each \(z\). Use normalized surface measure \(d\xi\).
+Multiply by a compactly supported smooth cutoff \(\eta(y)\) and put
+\(a_j(y,\xi)=\eta(y)H(V_j(y)\cdot\xi/\delta)\).
+Project the vector of equations \eqref{R21} in its index \(i\) by \(Q_\xi\).
+Moving the projected second flux to the right gives
+\begin{equation}\label{R23}
+Q_\xi\nabla a_j=\operatorname{div}_y L_j+N_j,\qquad
+ \|L_j\|_{L^2(dy\,d\xi)}\le C\sqrt\delta+o_j(1)C_\delta,\qquad
+ \|N_j\|_{L^2(dy\,d\xi)}\le C_\delta .
+\end{equation}
+Concretely, with \(R_j\) the matrix of rows \(R_{i,j}\), write
 \[
- \begin{aligned}
- -\int_B g(v)\partial_i\psi
- &=\lim_\nu\int_B \psi\sum_k(\partial_{z_k}g)(w_\nu)(A_\nu)_{ki}\\
- &=\lim_\nu\frac1m\int_B\psi\, h_\nu(\Pi\nabla g)_i(w_\nu)\\
- &=-\frac1m\int_B(\nabla_S g(v))_i\,v\cdot\nabla\psi ,
- \end{aligned}
+ B_j=Q_\xi R_j+\frac1m(Q_\xi\nabla_S g_0(V_j))\otimes V_j,\qquad
+ L_j=\eta B_j,\qquad N_j=\eta Q_\xi b_j+
+       g_0(V_j)Q_\xi\nabla\eta-B_j\nabla\eta .
 \]
-where \(h_\nu=\operatorname{tr}A_\nu\), and the gradient of the extension
-is zero outside the annulus. This proves in distributions on \(O\)
-\[
-  \partial_i g(v)=\frac1m\sum_j
-         \partial_j\!\left(v_j(\nabla_{S} g(v))_i\right). \tag{17}
-\]
-Both sides now involve derivatives of bounded functions for fixed \(g\).
+The divergence is rowwise. The cutoff derivatives contribute to \(N_j\).
+The terms can be taken jointly measurable, for example the bounded
+distributional right sides can be obtained as limits of their spatial
+mollifications. The \(o_j(1)\) bound is for fixed \(\delta\).
 
-Fix \emph{any} unit \(\xi\) and \(b\perp\xi\).
-Use \(g(z)=H((z\cdot\xi)/\delta)\) on the sphere with \(H\) a smooth
-step, zero for arguments \(\le0\), one for arguments \(\ge1\).
-Writing \(d=(z\cdot\xi)/\delta\), we obtain
-\[
-                b\cdot\nabla_S g(z)=-d H'(d)\,b\cdot z .
-\]
-This is uniformly bounded and tends to zero pointwise, including on
-the equator. Contract (17) with \(b\), take \(\delta\downarrow0\) and
-apply dominated convergence. The result is
-\[
-      b\cdot\nabla_x {\bf1}_{\{v\cdot\xi>0\}}=0
-            \quad\text{in }\mathcal D'(O)\quad(\xi\in S^{n-1},\ b\perp\xi). \tag{18}
-\]
-In dimension two this holds on the entire ball. The planar kinetic
-theorem of Jabin, Otto and Perthame, in the gradient convention of
-\cite[Theorem~2]{BI},
-gives assertion 1 locally, with the signed vortex formula on convex
-neighborhoods inside the ball. Section~\ref{rays} explains the passage to all
-convex neighborhoods.
+Rotational invariance gives \(\int \xi a_j\,d\xi=c_\delta\eta V_j\),
+where \(c_\delta\) tends to a strictly positive constant. At frequency
+\(k\ne0\) the set \(|Q_\xi k|<\tau|k|\) has measure \(O(\tau^m)\)
+for \(0<\tau<1/2\). Split the angular integral there and on its
+complement. On the first part use Cauchy--Schwarz in \(\xi\), on the
+second use \eqref{R23} in Fourier variables and divide by \(\tau|k|\).
+Plancherel gives, for all small \(\delta\),
+\begin{equation}\label{R24}
+\limsup_j\int_{|k|>A}|\widehat{\eta V_j}(k)|^2\,dk
+      \le C\tau^m+C\tau^{-2}\delta+C_\delta\tau^{-2}A^{-2}.
+\end{equation}
+Here \(\|a_j\|_2\le C\) independently of \(\delta\).
+Choose \(\tau\) small, then \(\delta\) small, then \(A\) large.
+Together with fixed compact support this gives \(L^2\) precompactness,
+by the translation criterion (split the Fourier translation multiplier
+at \(A\)). A diagonal subsequence gives strong local convergence.
+Since \(DU_j-V_j\to0\) uniformly in essential supremum locally by the
+frame comparison, the limit is \(\nabla U\) and has norm one a.e.
 
-\subsection{Ordering and coplanarity in higher dimensions}
-We give the geometric argument for \(n\ge3\), following
-Bochard and Ignat \cite[Theorem~8 and Propositions~9 and~17]{BI}.
-The local form matters here because the open set \(O\) may have
-several components.
-On a ball inside \(O\), take distinct Lebesgue points \(x,y\) of \(v\).
-For every \(\xi\perp (x-y)\), the two dot products of \(v(x),v(y)\)
-with \(\xi\) cannot have strictly opposite signs. Indeed, mollify the
-indicator in (18) at a radius small enough for the whole segment.
-The mollification is constant along the segment. At the endpoints
-strict opposite signs would force its limits to be 1 and 0.
+\subsection{Classification on the whole tangent space}
 
-The projections of the two vectors on \((x-y)^\perp\) are therefore
-positive multiples of each other if both are nonzero (subtract their
-unit normalizations to separate distinct directions). If one is zero,
-one direction is already parallel to \(x-y\). In either case the two
-lines \(x+\mathbb R v(x)\) and \(y+\mathbb R v(y)\) are coplanar.
+Put \(W=\nabla U\). Passing to \eqref{R21} for each smooth test gives the
+homogeneous flux equation. For a fixed \(\xi\) contract it with any
+\(b\perp\xi\), use \eqref{R22} and let \(\delta\downarrow0\). The projected
+term tends pointwise to zero, even at \(z\cdot\xi=0\), and is bounded.
+Thus
+\begin{equation}\label{R25}
+b\cdot\nabla {\bf1}_{\{W\cdot\xi>0\}}=0
+       \quad\text{in distributions for every }\xi,\ b\perp\xi.
+\end{equation}
 
-If all these lines are parallel, the sign is common
-on different lines by the projection test, and a third line compares
-points on a common line. Otherwise pick two intersecting nonparallel
-lines and let \(P\) be the intersection and \(E\) their plane. There is
-a line outside \(E\), since the Lebesgue points fill the ball up to a
-null set and \(n\ge3\). Each line not contained in \(E\) must pass
-through \(P\). Indeed it is coplanar with each of the chosen lines, and
-being parallel to one would force it into \(E\) upon meeting the other.
-It thus meets both and can meet \(E\) in only one point. A line in
-\(E\) must now meet the line outside \(E\) at \(P\). All lines are
-concurrent. Discard the possible single point \(P\) itself.
-For two remaining points on distinct lines through \(P\), the
-projections of \(x-P\) and \(y-P\) on \((x-y)^\perp\) coincide and are
-nonzero. The projection test fixes the same radial sign. A third line
-again handles collinear points.
+We use the ordering of Bochard and Ignat
+\cite[Proposition~17]{BI}. We give the argument in all dimensions,
+using opposite sectors of directions at a possible singularity.
 
-It follows that on this ball \(u\) is affine with unit slope or
-\(u(x)=c+\alpha|x-P|\), \(\alpha=\pm1\), by equality of gradients a.e.
-and continuity. A radial field on an open ball determines its center
-by two nonparallel lines and its sign by one ordinary point. It cannot
-agree with a constant on an open set. The descriptions thus agree on
-overlaps and hold on each connected component of \(O\) with fixed
-parameters. A center might lie outside its component.
+At distinct Lebesgue points \(x,y\) of \(W\), the projections of
+\(W(x),W(y)\) on any \(\xi\perp(y-x)\) cannot have strictly opposite
+signs. Mollify \eqref{R25} with \(b=y-x\). The averaged indicators at the two
+points agree at every radius, whereas strict signs force distinct limits.
 
-\section{Extension along rays and the interior estimate}\label{rays}
-\subsection{A center forces the cone on the whole ball}
-Suppose \(n\ge3\). Points of \(D\) are differentiability points of \(u\)
-with unit gradient. In \(O\) the only possible nondifferentiability
-points are centers belonging to their own radial components.
-In fact a center \(P\) in such a component forces that component to be
-the \emph{entire ball} \(B\).
+Suppose two distinct cluster directions \(p_1,p_2\) occur at a point
+\(z\) along Lebesgue points. There is a nonempty antipodally symmetric
+open set of unit directions \(d\) for which some \(\xi\perp d\) satisfies
+\((p_1\cdot\xi)(p_2\cdot\xi)<0\). Take \(\xi\) along \(p_1-p_2\)
+and then perturb \(d\) from a perpendicular direction. For any
+Lebesgue point \(y=z+r d,\ r>0\), in these sectors, the ordering
+forces \(W(y)\cdot\xi=0\) for every such separating \(\xi\).
+Indeed compare with the two sequences tending to \(z\), projecting
+\(\xi\) to the perpendicular of each perturbed displacement first.
+The separating vectors span \(d^\perp\), so \(W(y)=\pm d\).
+To compare \(y_i=z+r_i d_i\) on two noncollinear radii, project
+\(r_i d_i\) onto \((y_1-y_2)^\perp\). The projections agree and are
+nonzero, so the ordering forces a common sign for \(W(y_i)=\pm d_i\).
+A third radius compares collinear ones. Approaching \(z\) through
+opposite sectors now gives an antipodal pair of cluster directions.
+For any other prescribed radius choose such a pair nonparallel to it.
+The same separation argument forces radiality there and the same sign
+at every Lebesgue point off \(z\). Hence \(U=c\pm|\cdot-z|\).
 
-To see this, reverse the sign of \(u\) if necessary, so that the local
-formula is \(c+|x-P|\). The set \(D\) is unchanged by this reversal.
-If \(D\) were nonempty, take the segment from \(P\) to any point of
-\(D\), and its first hit \(y=P+d e\) with \(d>0\), \(|e|=1\).
-Up to the hit the segment is in the component. Thus \(u(y)=c+d\)
-and differentiability at \(y\) forces \(Du(y)\cdot e=1\), hence
-\(Du(y)=e\). But the full chord at \(y\) continues the line backwards past
-\(P\), giving \(u(P-t e)=c-t\) for all small \(t>0\). The initial
-radial neighborhood gives \(c+t\), a contradiction. Thus \(D\) is
-empty and \(O=B\). This argument uses no Sobolev gluing across \(D\).
+If all cluster directions are unique, they give a continuous unit
+representative by the sequential criterion, so \(U\) is \(C^1\).
+Integral curves of its continuous unit gradient exist in both time
+directions and extend for all finite times by bounded speed. Along
+them the change of \(U\) equals arclength. The Lipschitz inequality
+forces straight lines. Applying the Euclidean form of \eqref{R17} with
+arbitrarily large length at a fixed point gives a unit affine \(U\).
+This finishes the classification of all subsequential limits.
 
-\newpage
-\subsection{The regular case}
-If no radial component contains its center, then \(u\) is differentiable throughout \(B\) with
-\(|Du|=1\) pointwise. We recall the elementary maximum argument of
+\section{From flat limits to geodesic cones}\label{rays}
+\subsection{Separation of contact points}
+
+The issue is that a classification of subsequential limits by itself
+gives no separation of possible centers. We use contact points to
+obtain a uniform separation on compact subsets of \(O\).
+
+For \(\alpha=\pm1\) let \(S_\alpha\) consist of points where \(\alpha u\)
+has a smooth lower supporting function of gradient norm strictly less
+than 1. This is an interior local condition. The set
+\(S=S_+\cup S_-\) lies in \(O\), by \eqref{R16}. At a fixed \(x\in S_\alpha\)
+every blow-up of \(\alpha u\) based there has at zero a lower affine
+support of slope strictly below 1 in norm. Section~\ref{compact} shows that it must
+be \(y\mapsto |y|\) in orthonormal coordinates. An affine unit function
+or a cone centered elsewhere is differentiable with unit slope at
+zero, and a negative cone centered at zero has no lower affine support.
+The normalization fixes the constant. In particular,
+\begin{equation}\label{R26}
+\lim_{r\downarrow0} L_\alpha(x,r)=1,\qquad
+ L_\alpha(x,r)=\min_{d_g(x,y)=r}
+                       \frac{\alpha(u(y)-u(x))}{r}.
+\end{equation}
+For small radii the minimum is continuous in \(r\) by the exponential
+parametrization.
+
+For \(x\in K\cap S_\alpha,\ K\Subset O\), one has
+\(L_\alpha(x,r)>1/2\) for \emph{all} \(0<r<r_K\) with \(r_K>0\)
+independent of the point. Otherwise choose \(x_j\) in this set and
+radii decreasing to zero with \(L_\alpha\le1/2\), and replace each
+radius by the first radius \(r_j\) where equality holds, using \eqref{R26}.
+After taking a subsequence, \(x_j\to x_*\in K\). Magnify about these
+moving points by \(r_j\) as in Section~\ref{compact}. The limit of the signed
+potentials is at least \(|y|/2\) for \(|y|\le1\), is zero at zero,
+and equals \(1/2\) somewhere on the unit sphere. Indeed the rescaled
+distances converge uniformly on compact sets to Euclidean distance,
+and the minimizing sphere points have a convergent subsequence.
+The only classified limit with a local minimum at zero is \(|y|\).
+This contradicts equality on the sphere. Two points of \(K\cap S_\alpha\)
+closer than \(r_K\) now contradict the strict increase in both directions.
+Each sign separately is locally finite in \(O\), hence so is \(S\).
+No uniform estimate at \(\partial O\) has been used.
+
+\subsection{Continuation of calibrated geodesics}
+Every point of \(B\setminus S\) has a two-sided calibrated segment.
+This is already true on \(D_B\). We adapt the maximum argument of
 Caffarelli and Crandall \cite[Lemma~2.2]{CC} and Ignat \cite{Ishort}.
-On \(\overline B_t(x)\subset B\) maximize \(u(y)-a|y-x|\) for
-\(0<a<1\). The center is excluded by differentiability and unit slope,
-and at any other interior maximum one would have \(|Du(y)|=a\).
-Letting \(a\uparrow1\) gives a boundary point of increase exactly
-\(t\). Lipschitz equality on the segment and differentiability at \(x\)
-fix its direction. Apply the same argument to \(-u\). For all
-admissible \(t\),
+For a point \(x\) of \(O\setminus S\)
+take a small closed normal ball of radius \(d\) there avoiding \(S\).
+For \(0<a<1,\ \epsilon>0\), maximize on that ball
 \[
-                 u(x\pm t Du(x))=u(x)\pm t .
+              \pm u(y)-a\sqrt{\epsilon^2+d_g(x,y)^2}.
 \]
-For \(x,y\) admitting the same \(t\), compare the two pairs of opposite
+An interior maximizer would give a smooth lower support for the opposite
+sign of \(u\) with slope norm less than 1. The square root is smooth
+also at the center. Thus both maxima occur on the sphere. Compare
+with the center and let \(\epsilon\downarrow0,\ a\uparrow1\).
+This gives endpoints at height \(u(x)\pm d\). Their distance is
+\(2d\) by the length inequality and the path through \(x\), so the
+two radii join as a unit geodesic. By \eqref{R16} all points outside \(S\)
+are differentiable with unit slope. The same argument works on
+\emph{any} sufficiently small closed ball avoiding \(S\), even if it
+meets \(D_B\).
+
+If \(P\in S_\alpha\), take a small ball \(B'\) centered there with
+closure in \(O\) and no other point of \(S\). The closed set \(D_{B'}\)
+of full chords misses \(P\), hence misses a neighborhood of it.
+At any other point in this neighborhood prolong its calibrated
+geodesic inside \(B'\) both ways. At an interior endpoint different
+from \(P\), equality up to the endpoint gives the arriving direction
+as the unit gradient by differentiability. Its two-sided segment
+therefore continues the same geodesic. This also handles a supremum
+of extension times by continuity. Thus either the chord is full or
+it meets \(P\). The former is excluded, and the latter gives
+\(|u(x)-u(P)|=d_g(P,x)\). Equation \eqref{R26} fixes the sign throughout
+a neighborhood. This proves the exact local cone formula.
+
+The argument so far gives countability of \(S\) in \(B\) by exhaustion
+of \(O\). Apply it on a countable cover by test balls. Contact points
+are defined locally and consistently on overlaps, so the resulting
+set is countable in \(\Omega\). For a normal star \(G\) about \(P\)
+as in \eqref{R3}, omit the at most countably many radial directions meeting
+any other member of \(S\). Every remaining ray starts with the same
+sign and continues calibrated to its end in the star by the preceding
+endpoint argument, including at points in any \(D_B\). Such directions
+are dense since \(n\ge2\). Continuity of \(u\) gives \eqref{R3} throughout
+\(G\). The distance is smooth off the pole there, so \(G\) has no
+other member of \(S\). This rules out accumulation even at the formerly
+uncontrolled boundary of \(O\). Every test ball contains at most one
+center, \(S=\Sigma\) is relatively closed and locally finite, and \eqref{R17}
+with a common short length gives locally Lipschitz gradient on its
+complement. This proves \(4\Rightarrow1\) in Theorem~\ref{main}.
+
+\subsection{The endpoint estimate}
+
+For small concentric balls \(B_R\subset B_{2R}\Subset\Omega\) with
+the larger ball a test ball, the resulting bound is
+\begin{equation}\label{R27}
+|\{x\in B_R:|\nabla v|>\lambda\}|
+             \le C\min(R^n,\lambda^{-n}),\qquad\lambda>0 .
+\end{equation}
+Constants are uniform on a fixed relatively compact patch at small
+radii. If the larger ball contains a center, use \eqref{R3} and the local
+normal coordinate bounds about that center. Otherwise use \eqref{R16}--\eqref{R17}
+with length \(R/2\) at all points of \(B_R\), giving \(|\nabla v|\le C/R\).
+The order \(1/r\) singularity in Section~\ref{direct} excludes strong \(L^n\).
+In fact, in a test ball either there is a signed cone or every point
+lies on a full chord, by continuing short segments when there is no
+center.
+
+In Euclidean space the comparison gives an explicit constant for
+any \(B_{2R}\subset\Omega\). If this ball has no center, every
+\(x\in B_R\) satisfies \(u(x\pm t Du(x))=u(x)\pm t\) for \(0<t<R\).
+
+For \(x,y\in B_R\), compare the two pairs of opposite
 endpoints. Writing \(\Delta u=u(x)-u(y)\), we obtain
 \[
  (\Delta u\pm 2t)^2\le |x-y\pm t(Du(x)+Du(y))|^2 .
 \]
 Adding and using \(|Du(x)+Du(y)|^2=4-|Du(x)-Du(y)|^2\) gives
-\[
-    (u(x)-u(y))^2+t^2|Du(x)-Du(y)|^2\le |x-y|^2. \tag{19}
-\]
-This proves local Lipschitz regularity. In the planar nonsingular case
-the kinetic theorem gives a continuous representative, so \(u\) is
-\(C^1\) and the same proof applies.
+\begin{equation}\label{E19}
+(u(x)-u(y))^2+t^2|Du(x)-Du(y)|^2\le |x-y|^2.
+\end{equation}
 
-\subsection{Passage to arbitrary convex neighborhoods}
-Define \(\Sigma\) by nondifferentiability of local potentials.
-The local descriptions agree on overlaps. On each relatively compact
-ball there is at most one such point, and around it we have an actual
-cone. Hence \(\Sigma\) is relatively closed and locally finite, in
-particular countable. A convex open \(G\subset U\) containing a center
-\(P\) admits a single potential by the local potential construction
-and simple connectivity. Reverse the sign as needed for an increasing
-cone. Except in countably many directions, the ray starting at \(P\)
-meets no other center in \(G\). The cone formula holds on an initial segment. At each nonsingular
-point on it the local endpoint argument continues the straight segment
-with the same direction, since equality of slope on a segment fixes
-the gradient at its differentiable interior points. Continuity of the
-gradient away from centers prevents stopping at a regular point. Thus
-the cone formula holds along each such ray in the open set, and then
-everywhere in \(G\) by continuity of the potential. There is no further
-center. The sign was fixed near \(P\), independently of \(G\).
-This proves \(4\Rightarrow1\).
-
-\subsection{Proof of the endpoint estimate}
-If \(B_{2R}\) contains a center \(P\), the radial formula confines the superlevel set in (4) to \(B_{\sqrt m/\lambda}(P)\).
-Otherwise (19) gives Lipschitz constant \(1/R\) on \(B_R\), by taking
+If \(B_{2R}\) contains a center \(P\), the radial formula confines the superlevel set in \eqref{R27} to \(B_{\sqrt m/\lambda}(P)\).
+If there is no center, \eqref{E19} gives Lipschitz constant \(1/R\) on \(B_R\), by taking
 \(t\uparrow R\). Since \(|v|=1\), the derivative has rank at most \(m\), so its
-Frobenius norm is at most \(\sqrt m/R\) there. This proves (4), for
+Frobenius norm is at most \(\sqrt m/R\) there. This proves \eqref{R27}, for
 example with \(C_n=|B_1|m^{n/2}\). Integration yields
 \(\int_{B_R}|Dv|^q\le C_{n,q}R^{n-q}\) for \(1\le q<n\).
 A centered vortex excludes strong \(L^n\). On the whole space a center
-fixes the global formula, and in its absence (19) with arbitrarily
-large \(t\) forces a constant field. This completes the proof of Theorem~\ref{main}.\hfill\(\square\)
+fixes the global formula, and in its absence \eqref{E19} with arbitrarily
+large \(t\) forces a constant field.
 
-\section{Sharpness of the regularity and approximation criteria}\label{sharp}
-\subsection{A line of singularities}
-Write \(x=(y,z)\in\mathbb R^m\times\mathbb R\). For \(0<a\le1\) put
-\[
-   u_a=a|y|+\sqrt{1-a^2}\,z,\qquad
-   v_a=\left(a\frac y{|y|},\sqrt{1-a^2}\right). \tag{20}
-\]
-Then \(v_a=Du_a\) is a distributionally closed unit field. Every axis point
-is singular. One may take the cylinder \(|y|<1,\ |z|<1\), or all of space.
-For \(m\ge2\), excision of an axis tube gives a boundary term
-\(O(t^{m-1})\to0\) at radius \(t\). Its derivative has \(m-1\) nonzero
-eigenvalues \(a/|y|\), so \(v_a\in W^{1,q}_{\rm loc}\) for all
-\(1\le q<m\). On \(|y|<R,\ z\in I\) with \(I\) a finite interval,
-writing \(\omega_k=|B_1^k|\), the exact distribution is
-\[
- |\{|Dv_a|>\lambda\}|=
-     |I|\omega_m\min\{R^m,(a\sqrt{m-1}/\lambda)^m\}. \tag{21}
-\]
-Opposite transverse cones at any point of the axis contain sets of
-positive volume with separated field values. Thus the discontinuity
-cannot be removed by changing representatives. For \(m\ge2\) the
-distribution formula on the unit cylinder gives
-\[
- \sup_{\lambda>0}\lambda^m|\{|Dv_a|>\lambda\}|
-   =2\omega_m(a\sqrt{m-1})^m,\qquad
- \|v_a-e_n\|_\infty^2=2(1-\sqrt{1-a^2}).
-\]
-The supremum equals the limit as \(\lambda\to\infty\). On a ball of radius
-\(R\) the same upper bound holds after division by \(R\), since the
-axial interval has length at most \(2R\).
-Thus for \(m\ge2\) a single choice of \(a>0\) makes both the weak \(L^m\) norm of the derivative and the uniform distance to a constant arbitrarily small without restoring rigidity. For \(m=1\) this example is a jump with a singular
-distributional derivative.
-\subsection{Fractional regularity and small oscillation}
-
-For a transverse displacement \(h'\) of length \(d\), the amplitude
-of the change is bounded by \(2a\min(1,d/|y|)\), by comparing normalized
-vectors. For any \(q>m\) its \(q\)-th power integrates on a bounded
-cylinder to at most \(C_q a^q d^m\), by splitting at \(d\).
-A transverse ball of radius \(d/8\) centered at \(-h'/2\) gives the
-matching lower bound inside a cylinder about the axis for small \(d\).
-The two vectors there point into opposite cones with angle bounded
-away from zero. Restricting to \(|h'|\ge|h|/2\) for the lower bound,
-we see that on a smaller cylinder meeting the axis the fractional
-seminorm near the diagonal is finite precisely when
-\[
- \int_0^\epsilon r^{m-\sigma q-1}\,dr<\infty,\qquad
- 0<\sigma<1,\quad q>m.
-\]
-For (3) itself, if \(|y|\le\rho/8\), two subballs
-of radius \(\rho/8\) centered at \(x\pm(\rho/2)e_1\) inside \(B_\rho(x)\)
-give \(V_\rho(x)\ge c_n a^2\), using the double-average formula for
-variance. Thus (3) and the normalized increment test have positive
-size comparable to \(a^p\) on an interior ball centered on the axis
-for all small radii.
-Indeed the tube has volume comparable to \(\rho^m\) in that ball,
-and the upper bound for increments applies uniformly to all balls in
-a fixed bounded cylinder.
-
-This excludes replacing zero liminf by boundedness or by a fixed small
-positive upper bound. It also proves sharpness of the fractional
-differentiability threshold at each fixed \(m<q\le m+2\). The field
-belongs locally to \(B^{m/q}_{q,\infty}\) and to \(W^{\sigma,q}\) for
-\(\sigma q<m\), by the increment integral, whereas at \(\sigma q=m\)
-Corollary~\ref{frac} gives rigidity for \(m<q\le m+2\).
-This argument does not address sufficiency at the critical exponent for \(q>m+2\).
-
-\subsection{Omitting a minor order}
-Fix \(1\le k\le m\), split \(x=(y,z)\in\mathbb R^k\times\mathbb R^{n-k}\)
-and take \(u=|y|\). The entire \((n-k)\)-plane is singular. Smooth
-by convolution at radius \(\delta\) in \(y\) only with a nonnegative
-radial probability kernel of compact support in the unit ball. These
-are smooth 1-Lipschitz approximants with uniform error at most \(\delta\).
-Orders \(j>k\) vanish by rank. On \(|y|\le2\delta\) the Hessian
-is \(O(1/\delta)\) so the order \(j<k\) contribution on a bounded ball
-is \(O(\delta^{k-j})\). For \(|y|>2\delta\) its size is at most
-\(C|y|^{-1}\), and the length defect is at most
-\(C\delta^2/|y|^2\) by variance. Dominated convergence applies for
-\(j<k\) by integrability of \(|y|^{-j}\). The order \(k\) term stays
-bounded, since the outer radial integral is bounded by a constant
-times \(\delta^2\int_{2\delta}^\infty r^{-3}\,dr\).
-
-The mass of \((1-|Du_\delta|^2)M_k(D^2u_\delta)\) per unit
-\(z\)-volume, integrated over all transverse space, is
-\[
-                   \int_{B_1^k}(1-|b|^2)\,db
-                      =\frac{2\omega_k}{k+2}. \tag{22}
-\]
-Indeed the radial convolution is convex. Its radial derivative
-\(t(r)\) is nondecreasing, with \(t(0)=0\) and \(t(r)\to1\) as \(r\to\infty\).
-The only order \(k\) minor is \(t'(r)(t(r)/r)^{k-1}\).
-Integrate \(k\omega_k(1-t^2)t't^{k-1}\) using the primitive \(\omega_k(t^k-kt^{k+2}/(k+2))\), valid also for \(k=1\). This constant concerns the stated smoothing.
-The local implication \(4\Rightarrow1\) rules out convergence of the
-\emph{sum} to zero along any locally uniformly convergent smooth
-approximants on a ball meeting the plane. Even an infimum of limiting costs
-equal to zero there would yield such a sequence by a diagonal choice
-on nested compact subballs. No assertion of optimality of (22) for
-arbitrary approximants is made.
-
-\section{The first-order criterion for fully symmetric spaces}\label{spaces}
-Assume \(n\ge3\) and \(v\in W^{1,1}_{\rm loc}\) in addition to unit
-length and distributional closedness. Write \(F=|Dv|\).
-The line example suggests testing the tail of \(F\). To use the
-approximation criterion we must approximate the potential and
-its gradient simultaneously. A truncation of \(v\) alone could
-destroy closedness.
+\section{First derivatives and symmetric spaces}\label{spaces}
+The tail of \(F=|\nabla v|_{\rm HS}\) can be tested without assuming
+a weak \(L^m\) bound. A truncation of \(v\) alone could destroy
+closedness. We instead extend the first jets of the potential from
+a large set, so that the length defect vanishes wherever we retain
+those jets.
 
 \begin{proposition}[Integrated tail criterion]\label{tail}
-The assertions of Theorem~\ref{main} are equivalent to requiring on every \(B_0\Subset U\) that
-\[
-       \liminf_{T\to\infty} T^{m-1}
-          \int_{B_0\cap\{F>T\}} F\,dx=0. \tag{23}
-\]
+Let \(m>1\) and suppose that \(v\in W^{1,1}_{\rm loc}\) satisfies
+the hypotheses of Theorem~\ref{main}. Rigidity is equivalent to
+\begin{equation}\label{R28}
+\liminf_{T\to\infty}T^{m-1}\int_{B_0\cap\{F>T\}}F\,dx=0
+                       \quad\text{on each test ball }B_0,\qquad
+   F=|\nabla v|_{\rm HS}.
+\end{equation}
 \end{proposition}
 \begin{proof}
-The implication from \(W^{1,m}_{\rm loc}\) follows by bounding the
-expression by \(\int_{\{F>T\}\cap B_0} F^m\). Conversely, no weak
-\(L^m\) bound is required alongside (23).
+Necessity follows from integrability of \(F^m\). In particular this test
+does not assume membership in weak \(L^m\).
 
-For sufficiency fix concentric balls
-\(B\Subset B_1\Subset B_0\). Extend \(F{\bf1}_{B_0}\) by zero and take
-its centered Hardy--Littlewood maximal function \(\mathcal M\).
-For a sequence \(T\to\infty\) as in (23) the weak \((1,1)\) estimate
-on the part above \(T\) gives
+Here are details of sufficiency in charts. On a compactly contained
+coordinate patch inside \(B_0\), \(|Du|\le C\) and the coordinate
+Hessian has size at most \(C(1+F)\). Choose nested Euclidean balls
+\(B'\Subset B_1\Subset B_2\Subset B_0\) in that chart and use the
+Euclidean centered maximal function \(\mathcal M\). The comparison
+of volume densities and the weak \((1,1)\) estimate applied to
+\(F{\bf1}_{B_2\cap\{F>T\}}\) give along a sequence in \eqref{R28}
+\begin{equation}\label{R29}
+|\{\mathcal M(F{\bf1}_{B_2})>2T\}|
+             \le C T^{-1}\int_{B_0\cap\{F>T\}} F\,dx=o(T^{-m}).
+\end{equation}
+Use Lebesgue points \(x\) of \(Du\) in \(B_1\) outside this set with
+\(|du(x)|_g=1\). At such points, below a fixed margin,
+Poincaré and telescoping the averages at dyadic radii give
 \[
- |\{\mathcal M(F{\bf1}_{B_0})>2T\}|
-       \le C_n T^{-1}\int_{B_0\cap\{F>T\}} F
-       =o(T^{-m}). \tag{24}
+ \fint_{B_b(x)}|Du-Du(x)|\le CTb,\qquad
+ \fint_{B_b(x)}|u-P_x|\le CT b^2,\qquad
+ P_x(y)=u(x)+Du(x)\cdot(y-x).
 \]
-Retain the Lebesgue points \(x\in B_1\) of \(v\) outside this bad set.
-For two retained points \(x,y\), writing \(d=|x-y|\), we have
-\[
- |v(x)-v(y)|\le CTd,\qquad
- |u(y)-u(x)-v(x)\cdot(y-x)|\le CTd^2. \tag{25}
-\]
-Here and below \(T\) is large enough depending on the fixed balls.
-For \(r\) less than the margin to \(\partial B_0\), Poincar\'e's
-inequality at a retained center \(x\), followed by telescoping averages
-at \(r, r/2,\ldots\), gives
-\(\fint_{B_r(x)}|v-v(x)|\le CTr\).
-Apply the same argument to \(u(\cdot)-v(x)\cdot(\cdot-x)\) using this
-last estimate at each scale. The average deviation of \(u\) from
-\(P_x(\cdot)=u(x)+v(x)\cdot(\cdot-x)\) is at most \(CTr^2\).
-For \(2d\) below the margin, compare the two estimates on
-\(B_d(y)\subset B_{2d}(x)\). The average of \(P_x-P_y\) there is its
-value at \(y\), giving the second bound. The first uses the two
-gradient estimates. Larger distances use the unit and Lipschitz bounds.
+For the second apply the same argument to \(u-P_x\) using the first
+bound at every smaller radius. Compare at two retained points
+\(x,y\) with \(d=|x-y|\) on \(B_d(y)\subset B_{2d}(x)\).
+The mean of an affine function on the smaller ball is its value
+at \(y\). This gives
+\begin{equation}\label{R30}
+|Du(x)-Du(y)|\le CTd,\qquad |u(y)-P_x(y)|\le CTd^2.
+\end{equation}
+For distances above the margin use bounded slopes and Lipschitz values.
+The prescribed jets thus extend continuously to the closure \(K_T\)
+of the retained set and their metric norm remains one there.
 
-By (24) there are retained points for all sufficiently large \(T\). Pass to the closure \(K_T\) of the retained set, extending the jets
-continuously by (25). In particular \(|v|=1\) on those jets. We record
-the bounds in the elementary Whitney extension used here.
-\[
- f_T=u,\ Df_T=v\ \text{on }K_T,\qquad
- \|Df_T\|_\infty\le C,\quad \operatorname{Lip}(Df_T)\le CT. \tag{26}
-\]
-To see both bounds together, take Whitney cubes \(Q\) in the complement
-of \(K_T\), with side length comparable to the distance to \(K_T\),
-and a smooth partition \(\theta_Q\) on slightly enlarged cubes.
-One obtains these by maximal dyadic cubes whose diameter times four
-is at most their distance to \(K_T\). Maximality bounds the reverse
-ratio, and on small fixed enlargements meeting cubes have comparable
-sizes and bounded overlap. Normalize rescaled smooth bumps equal to
-one on the cubes by their sum. Their normalized derivatives of order
-\(j=1,2\) are \(O(\ell(Q)^{-j})\).
+For clarity we give the estimates in the required Whitney extension.
+Take the maximal dyadic cubes in the complement of \(K_T\) with
+four times their diameter at most their distance from \(K_T\).
+The parent condition bounds that distance above by a constant times
+the side \(\ell\). Small fixed enlargements have bounded overlap and
+meeting cubes have comparable sides by the distance comparison.
+Normalize smooth rescaled bumps equal to one on each cube and supported
+on the enlargements by their sum, giving a partition \(\theta_Q\)
+with derivatives \(O(\ell^{-j})\) for \(j=1,2\).
+Choose \(x_Q\in K_T\) nearest the cube center. Set
+\(f_T=\sum_Q\theta_Q P_{x_Q}\) off \(K_T\), equal to \(u\) on it.
+The set is nonempty for large \(T\) by \eqref{R29}. On overlapping enlarged
+cubes the jets differ in value by \(C\min(\ell,T\ell^2)\) at the
+evaluation point and in slope by \(C\min(1,T\ell)\), from \eqref{R30}
+and the uniform Lipschitz bounds. Subtract one jet before differentiating
+the partition. This yields
+\begin{equation}\label{R31}
+|Df_T|\le C,\quad |D^2 f_T|\le CT\text{ off }K_T,\qquad
+ f_T=u,\ Df_T=Du\text{ in the prescribed jets on }K_T.
+\end{equation}
+For the last assertion comparison to a nearest jet at distance \(d\)
+costs \(CTd^2\) in value and \(CTd\) in slope. Comparing also to any
+specified point of \(K_T\) by \eqref{R30} proves differentiability there with
+that jet. The gradient is \(CT\)-Lipschitz globally, by using the first
+and last contacts with \(K_T\) on a segment and the two exterior
+subsegments, or the Hessian bound if there is no contact.
 
-Choose \(x_Q\in K_T\) nearest the center and use
-\(f_T=\sum_Q\theta_Q P_{x_Q}\) outside \(K_T\).
-On overlapping supports of size \(\ell\), the affine functions
-differ by at most \(C\min(\ell,T\ell^2)\) in value and
-\(C\min(1,T\ell)\) in slope, by (25) and unit bounds. Subtracting
-one affine function before differentiating proves the gradient bound
-and \(|D^2f_T|\le CT\) off \(K_T\). Comparison with \(P_x\) for a
-nearest point \(x\in K_T\) gives errors \(CT d^2,CTd\) at distance
-\(d\) in values and slopes. By (25) this gives differentiability
-with the prescribed jet at every point of \(K_T\). The gradient is
-globally \(CT\)-Lipschitz by integrating on a segment disjoint from
-the set, or comparing its first and last contacts using (25) and
-the two outside subsegments. This proves (26).
-
-The integral (2) of \(f_T\), using its a.e. Hessian, is bounded by
-\(C_B T^m |B\setminus K_T|=o(1)\) by (24)--(26).
-The distance to \(K_T\) tends uniformly to zero on \(B\), since any
-fixed missing interior radius in \(B_1\) would contradict (24).
-Thus \(f_T\to u\) uniformly on \(B\). For each fixed \(T\), ordinary
-mollification of \(f_T\) gives uniform first derivative convergence
-on \(\overline B\) and a.e. second derivative convergence with the
-same bounds. By dominated convergence one can take the smoothing
-radius small enough to change (2) and the uniform error by less than
-\(1/T\). This gives assertion 4 on \(B\).
+Hence the covariant Hessian is \(O(T)\) a.e. on \(B'\). The length
+defect vanishes on \(K_T\) and is bounded elsewhere. All terms in
+\eqref{R5} on an interior test ball with closure in \(B'\) are bounded in sum
+by \(C T^m|B'\setminus K_T|=o(1)\). The distance to \(K_T\) tends to
+zero uniformly on \(B'\), since otherwise some fixed-radius ball
+inside \(B_1\) would contradict \eqref{R29}. Thus \(f_T\to u\) uniformly
+there. Mollifying for each fixed \(T\) gives uniform first derivative
+convergence and a.e. second derivative convergence with the same local
+bounds up to constants. Dominated convergence and a diagonal choice
+give smooth approximants. Theorem~\ref{main} on these smaller balls gives the
+local classification, hence \(W^{1,m}_{\rm loc}\) throughout. This
+proves \eqref{R28}.
 \end{proof}
 
-In particular vanishing of the weak \(L^m\) tail implies (23) by
-the layer-cake formula.
-A bound \(|\{F>t\}\cap B_0|\le\epsilon t^{-m}\) for all \(t\ge T\)
-gives \(T^{m-1}\int_{\{F>T\}\cap B_0}F\le m\epsilon/(m-1)\).
-If a local weak \(L^m\) bound is known, even \emph{liminf} zero of
-\(T^m|\{F>T\}\cap B_0|\) suffices. Indeed for a set of measure \(d\)
-the integral of \(F\) on it is at most \(C d^{1-1/m}\), by integrating
-the smaller of \(d\) and the weak distribution bound.
+\subsection{Submajorization and the model power}
 
-\subsection{A dichotomy under submajorization}
-Let \(X\subset L^1(0,1)\) be a fully symmetric Banach function space.
-Besides linearity and inclusion of bounded functions, we use closure
-under submajorization. That is, if \(g\in X\) and \(\int_0^t f^*\le\int_0^t g^*\) for every
-\(0<t\le1\), then \(f\in X\). Stars denote decreasing rearrangement.
-Read \(F\in X_{\rm loc}\) by taking its rearrangement on each interior
-ball with normalized volume.
+Let \(X\) be a rearrangement-invariant Banach function lattice on
+\((0,1)\) with \(L^\infty\subset X\subset L^1\). It suffices to have
+either the membership implication \eqref{R32} or the comparison for pairs
+proved sufficient below. For a fully symmetric space we use only
+\begin{equation}\label{R32}
+h\in X,\quad \int_0^t k^*(s)\,ds\le\int_0^t h^*(s)\,ds
+             \quad(0<t\le1)\quad\Longrightarrow\quad k\in X .
+\end{equation}
+The star denotes decreasing rearrangement of absolute value. For the usual
+rearrangement-invariant Banach function norm with the Fatou property,
+one can verify \eqref{R32} directly. Average the decreasing rearrangements on
+equal dyadic subintervals. For the resulting finite vectors weak
+majorization implies norm comparison in every symmetric lattice norm.
+Indeed in the finite dual formula take the testing vector nonnegative
+decreasing by permutation and absolute values, then use summation by
+parts. Averaging \(h^*\) on the equal intervals contracts the norm by
+convexity and rearrangement invariance. To see this, average finitely
+many cyclic translations within each interval by equally spaced shifts.
+These averages converge in \(L^1\) to the interval means by approximation
+with continuous functions, and the Fatou property applies on an a.e.
+convergent subsequence. Finally let the dyadic mesh tend to zero and
+use differentiation and Fatou once more. This covers the standard
+Banach function space convention without assuming order-continuous norm.
 
-\begin{theorem}[Fully symmetric spaces]\label{dichotomy}
-Fix \(n\ge3\) and \(X\) as above. Consider the universal
-assertion that on every open subset of \(\mathbb R^n\), every closed
-unit field in \(W^{1,1}_{\rm loc}\) satisfying \(|Dv|\in X_{\rm loc}\)
-has the classification of Theorem~\ref{main}. This assertion holds if and only if
+Suppose \(m>1\) and rigidity fails. On a ball where \eqref{R28} fails, with
+normalized volume \(\lambda\), one has
+\(\int_{\{F>T\}}F\,d\lambda\ge c T^{1-m}\) for every large \(T\).
+Set \(T=t^{-1/m}\) for small \(t\). If \(\lambda(F>T)\ge t\),
+the integral of \(F^*\) up to \(t\) is at least \(tT\). Otherwise it
+contains the whole upper tail. Either way
 \[
-                              t^{-1/m}\notin X. \tag{27}
+ \int_0^t F^*(s)\,ds\ \ge\ c' t^{1-1/m}
+             =c'\frac{m-1}{m}\int_0^t s^{-1/m}\,ds .
 \]
-\end{theorem}
-\begin{proof}
-Suppose (27) holds and \(F\in X_{\rm loc}\). Failure of (23) on a ball with normalized volume \(\mu\)
-gives \(\int_{F>T}F\,d\mu\ge c T^{1-m}\) for every large \(T\).
-For small \(t\) choose \(T=t^{-1/m}\). If \(\mu(F>T)\ge t\),
-the integral of \(F^*\) up to \(t\) is at least \(tT\).
-Otherwise it includes the whole upper tail. In both cases
-\[
-                   \int_0^t F^*(s)\,ds\ge c' t^{1-1/m}.
-\]
-Decrease \(c'>0\) to cover \(t\) up to 1 by monotonicity.
-A constant multiple of \(F^*\) now submajorizes \(t^{-1/m}\),
-contrary to (27). Thus Proposition~\ref{tail} gives rigidity. Conversely (21) bounds the derivative rearrangement
-on every interior ball by a ball-dependent multiple of \(t^{-1/m}\).
-If this function belongs to \(X\), (20) contradicts the classification.
-\end{proof}
+Reduce \(c'\) if necessary to cover all \(t\le1\) by monotonicity.
+Thus \(F\in X_{\rm loc}\) forces \(t^{-1/m}\in X\). For \(m=1\) use
+Theorem~\ref{main} directly and \(1/t\notin L^1(0,1)\).
 
-\newpage
+\subsection{Norm comparison without the Fatou property} Suppose instead that for
+\(k,h\in X\) the integral comparisons in \eqref{R32} imply
+\(\|k\|_X\le C_X\|h\|_X\). The unknown function \(t^{-1/m}\)
+cannot be put directly into this hypothesis. Here is an approximation
+that stays inside \(X\). Assume \(m>1\), set \(f=1+F^*\in X\),
+\(H(t)=t^{-1/m}\), \(\theta=1-1/m\), and write
+\(A(t)=\int_0^t f\ge c t^\theta\) by the preceding argument, with
+\(0<c\le1\). For large \(N\) let \(E_N=\{H>N f\}\).
+At \(s\in E_N\), \(s<N^{-m}\). Put \(L=(cN/2)^m\ge1\), so \(Ls<1\).
+Since \(f\) decreases,
+\[
+ A(s)\ge A(Ls)-Ls f(s)\ge (c/2)L^\theta s^\theta .
+\]
+Thus \(\int_0^s H\le C N^{1-m} A(s)\) at every such \(s\).
+For \(0<t\le1\), the integral of \(H{\bf1}_{E_N}\) over any set
+of measure \(t\) is at most \(C' N^{1-m} A(t)\). For the portion
+in \((0,t)\), take the supremum of \(s\in E_N\) below \(t\) in the
+preceding estimate. For \(s\in E_N\) above \(t\), use
+\(H(s)\le C N^{1-m}A(s)/s\le C N^{1-m}A(t)/t\).
+Empty portions contribute zero. Taking the supremum over the sets
+proves the corresponding submajorization. Hence
+\(H_N=\min(H,N f)\in X\) and for \(N'>N\)
+\[
+ \|H_{N'}-H_N\|_X\le C'' N^{1-m}\|f\|_X,
+\]
+since the difference belongs to \(X\) and is bounded by
+\(H{\bf1}_{E_N}\). The inclusion \(X\subset L^1\) is continuous by the closed graph
+theorem. Indeed, norm convergence in \(X\) implies convergence in
+measure by testing each level set against the norm of its indicator.
+Completeness and convergence in \(L^1\) therefore give
+\(H\in X\) as required. This specifies the norm convention even
+when membership under arbitrary submajorization is not assumed.
+
 \begin{corollary}[Orlicz spaces]
 For a finite Young function \(\Psi\), the space \(L^\Psi\) has the
 rigidity property precisely when
 \[
  \int_1^\infty \Psi(r) r^{-m-1}\,dr=\infty .
 \]
-Thus growth comparable at infinity to \(r^m/(\log r)^\alpha\)
+For \(m>1\), growth comparable at infinity to \(r^m/(\log r)^\alpha\)
 gives rigidity exactly for \(\alpha\le1\).
 \end{corollary}
 \begin{proof}
@@ -980,7 +1259,7 @@ the required modular comparison under submajorization. Now
 \]
 Theorem~\ref{dichotomy} applies. The logarithmic case reduces to \(\int^\infty dr/(r(\log r)^\alpha)\).
 \end{proof}
-The borderline Orlicz input does not itself bound the weak \(L^m\)
+For \(m>1\) the borderline Orlicz input does not itself bound the weak \(L^m\)
 norm of an arbitrary function. For \(j\ge2\) let \(b_j=\exp(j^4)\)
 and put \(F=b_j\) on disjoint intervals of lengths \(j b_j^{-m}\)
 in \((0,1)\), zero elsewhere. The modular for growth \(r^m/\log r\)
@@ -988,59 +1267,169 @@ is bounded by a constant times \(\sum j^{-3}\), while the normalized
 distribution at \(b_j/2\) is at least \(j/2^m\). The improvement for
 unit gradients therefore uses the differential constraint.
 
-\section{Counting the singularities}\label{count}
-\subsection{Two scales for averaged increments}
-For \(p=n+1\) recall \(J_\rho(v)\) from Corollary~\ref{frac} and put
+\section{Sharpness on a prescribed metric}\label{tube}
+
+\subsection{Tilted tubes about a geodesic}
+
+To prove necessity in Theorem~\ref{dichotomy} one can take distance
+to a short embedded geodesic, working inside its tube away from the
+ends. We also tilt the initial velocities. This allows us to make the
+leading coefficient of the singularity arbitrarily small while
+keeping the metric fixed.
+
+Take a short unit geodesic \(\gamma\) through a prescribed point and
+a parallel orthonormal normal frame along it. Work on a smaller open
+subinterval, away from the two ends. In Fermi coordinates
+\((s,y)\), \(y\in\mathbb R^m\), the metric is \(I+O(|y|^2)\) with
+first derivatives \(O(|y|)\). Indeed the coordinate frame is parallel
+on the axis in the axial direction, the mixed covariant derivatives
+there agree by torsion freeness, and the normal-normal derivatives
+vanish by polarizing the geodesics of the normal exponential.
+In particular all the Christoffel symbols vanish on the axis.
+
+Fix \(0<a\le1,\ b=\sqrt{1-a^2}\). From \(\gamma(s)\) issue the unit
+geodesic with velocity \(b\dot\gamma(s)+a\theta(s)\), where
+\(\theta\in S^{m-1}\) in the parallel normal frame. Denote its point
+at time \(l>0\) by \(E(s,l,\theta)\). Use variables
+\[
+ \sigma=s+b l,\qquad y=a l\theta,\quad r=|y|,\qquad
+ \mathcal P(\sigma,y)=E(\sigma-br/a,r/a,y/r).
+\]
+On the axis set \(\mathcal P(\sigma,0)=\gamma(\sigma)\).
+In the Fermi coordinates this is the identity plus \(O_a(r^3)\),
+with first and second derivative errors \(O_a(r^2),O_a(r)\).
+Indeed the coordinate expansion of \(E\) is
+\((s+b l,a l\theta)+ l^3 H(s,l,\theta)\) with smooth remainder since
+the initial Christoffel symbols vanish. Differentiation in \(y\)
+loses at most one power per derivative, and these bounds give a
+\(C^2\) extension at zero. After shrinking the tube, \(\mathcal P\)
+is a diffeomorphism of class \(C^2\), smooth off the axis, by the
+inverse function theorem or the small Lipschitz error on a coordinate
+box. The pulled-back metric is still \(I+O_a(r^2)\) with first
+derivatives \(O_a(r)\).
+
+Define
+\begin{equation}\label{R33}
+u(E(s,l,\theta))=bs+l,\qquad
+                u\circ\mathcal P=b\sigma+a|y| .
+\end{equation}
+The formula is locally Lipschitz and \emph{exactly} eikonal. The scalar
+products of \(E_l\) with \(E_s\) and each angular variation are constant
+in \(l\), since the geodesics are unit and their derivatives commute
+covariantly. At zero the products are \(b\) and zero. Together with
+\(|E_l|=1\) this gives \(du=E_l^\flat\) away from the axis. In general
+one cannot simply insert the second expression of \eqref{R33} in unmodified
+Fermi coordinates when \(b\ne0\).
+
+Every axis point is singular. For \(m>1\) one has
+\begin{equation}\label{R34}
+F=\frac{a\sqrt{m-1}}r+O_a(r),\qquad
+        dx=(1+O_a(r^2))\,d\sigma\,dy .
+\end{equation}
+Indeed the Euclidean Hessian in these variables has transverse block
+\(a(I-\hat y\otimes\hat y)/r\), and the metric errors above give \eqref{R34}.
+The boundary term when excising \(r<\epsilon\) is \(O(\epsilon^{m-1})\)
+for the derivative of \(v\). Thus \(v\in W^{1,1}_{\rm loc}\) and
+\(F^*(t)\le C_B t^{-1/m}\) on every normalized interior ball. On a
+fixed coordinate subcylinder with axial interval \(I\) the precise
+leading distribution is
+\begin{equation}\label{R35}
+\lim_{\lambda\to\infty}\lambda^m|\{F>\lambda\}|
+      =|I|\omega_m(a\sqrt{m-1})^m,\qquad
+             \omega_m=|B_1^{\mathbb R^m}| .
+\end{equation}
+This follows by squeezing the level sets between radii
+\((a\sqrt{m-1}\pm\epsilon)/\lambda\) for large \(\lambda\).
+If \(t^{-1/m}\in X\), the lattice property now contradicts universal
+rigidity on open subsets of the fixed manifold. This completes Theorem~\ref{dichotomy}.
+When \(m=1\), \eqref{R33} has a genuine jump in its gradient and is excluded
+by \(W^{1,1}\).
+
+\subsection{An axial metric}
+
+For an explicit curved calculation, in the smooth axial metric
+\(dr^2+f(r)^2 g_{S^{m-1}}+h(r)^2 ds^2\) with
+\(f=r(1+c r^2),\ h=1+k r^2\), another exact model is
+\(u=bs+\int_0^r w(t)\,dt\), \(w^2=1-b^2/h^2,\ w>0\) near zero.
+In the orthonormal radial and axial directions the Hessian block is
+\[
+ \begin{pmatrix}
+ b^2 h'/(w h^3)&-b h'/h^2\\
+ -b h'/h^2&w h'/h
+ \end{pmatrix},
+\]
+and each of the \(m-1\) angular eigenvalues is \(w f'/f\).
+These follow by differentiating in the warped orthonormal frame.
+The block kills \((w,b/h)\), and its squared norm is
+\((h'/h)^2/w^2\). This gives the leading term in \eqref{R34} directly.
+
+\section{Point and line measures from increments}\label{count}
+
+For \(k<p\) put
 \[
  I_{k,p}=\int_{\mathbb R^k}
-   \left|\frac{y+e_1}{|y+e_1|}-\frac{y}{|y|}\right|^pdy
-   \qquad (k=m,n).
+      \left|\widehat{Y+e_1}-\widehat Y\right|^p\,dY,\qquad
+                   \widehat Y=Y/|Y|.
 \]
-\begin{theorem}[Counting measure]\label{measure}
-Under the equivalent conditions of Theorem~\ref{main}, we have, locally as Radon measures on \(U\),
-\[
- \rho^{-n}J_\rho(v)\,dx \ \rightharpoonup\
- \frac{I_{n,n+1}}{2}\sum_{P\in\Sigma}\delta_P. \tag{28}
-\]
-The limit counts centers without their signs. The example (20)
-satisfies
-\[
-    \rho^{-m}J_\rho(v_a)\,dx \ \rightharpoonup\
-      a^{n+1} I_{m,n+1}\left(\fint_{B_1^n}|h'|^m\,dh\right)
-                      \mathcal H^1\!\restriction_{\{y=0\}}, \tag{29}
-\]
-where \(h'\) is transverse.
+The values on zero vectors are immaterial. This integral is positive
+and finite by boundedness and decay \(O(|Y|^{-p})\) of the integrand.
+
+\begin{theorem}[Increment measures]\label{measure}
+Under the equivalent conditions of Theorem~\ref{main}, locally as Radon measures,
+\begin{equation}\label{R36}
+\rho^{-n}J_\rho\,dx\ \rightharpoonup\
+                  \tfrac12 I_{n,p}\sum_{P\in\Sigma}\delta_P .
+\end{equation}
+For \eqref{R33} the corresponding statement is
+\begin{equation}\label{R37}
+\rho^{-m}J_\rho\,dx\ \rightharpoonup\
+    a^p I_{m,p}\left(\fint_{B_1^{\mathbb R^n}} |H_\perp|^m\,dH\right)
+                         \mathcal H_g^1\!\restriction_\gamma ,
+\end{equation}
+where \(H_\perp\) is the transverse projection. Both formulas include
+dimension two. The first limit counts centers without their signs.
+The second concerns the family \eqref{R33}.
 \end{theorem}
 \begin{proof}
-On compact sets away from the centers the density in (28)
-is \(O(\rho)\). In a radial ball rescale the transverse variables
-\(y=\rho Y\) around the center, and \(h=\rho H\). Use the same
-substitution in (29) keeping \(z\) fixed. For either transverse
-dimension \(k\), the rescaled integrand apart from a bounded test
-is dominated by \(2^p\min(1,|Y|^{-p})\), integrable since \(p>k\).
-For fixed \(H\), rotation and scaling give
-\(|H'|^k I_{k,p}\), with \(H'=H\) for the point. The average of
-\(|H|^n\) in the unit \(n\)-ball is \(1/2\). Dominated convergence
-and a finite localization on the support of a test give the formulas.
-In the point case this calculation is local to a ball on which the
-formula holds, so increments of tests supported strictly inside it
-eventually stay in the ball.
+Use normal coordinates at a pole, or the
+coordinates \(\mathcal P\) along the axis. In the respective transverse
+dimension \(k=n,m\), rescale \(y=\rho Y\), keeping the axial parameter
+fixed if present. For the inner average use
+\(\exp_x(\rho H)\) in an orthonormal frame agreeing with the coordinate
+frame at the center or axis. The probability density on the unit ball
+converges uniformly to the normalized flat density. At fixed \(Y,H\)
+outside the zero-vector exceptions the two rescaled transverse positions
+converge to \(Y,Y+H_\perp\), where \(H_\perp=H\) for a pole.
+Parallel transport tends to the identity in these frames. The axial
+component cancels, and the normal amplitude is \(a\) for \eqref{R33} and
+one for \eqref{R3}. For large \(|Y|\) the short joining segment stays at
+transverse distance at least \(c\rho |Y|\) by local coordinate comparison,
+so \eqref{R34} or the point estimate bounds the increment by \(C/|Y|\).
+For \(m=1\) one uses the same off-axis Hessian estimate, directly
+\(O_a(r)\) for the step profile. Thus the scaled integral against a
+compactly supported test is dominated by
+\(C\min(1,|Y|^{-p})\) with a bounded axial interval if present.
+Away from the singular set it vanishes at rate \(O(\rho^{p-k})\).
+Dominated convergence, rotation and scaling give
+\(|H_\perp|^k I_{k,p}\). The average of \(|H|^n\) in the unit
+\(n\)-ball is \(1/2\). A finite localization gives \eqref{R36}--\eqref{R37}.
 \end{proof}
+
 For \(n=2\) the line example is a jump. For a general planar jump
 formula at scale \(\rho\), see Tan, Wang and Wu \cite[Theorem~B]{TWW}
 on directional cubic increments under entropy production hypotheses.
 In our example \(I_{1,3}=8\) and the
-mean of \(|h'|\) on the unit disk is \(4/(3\pi)\), giving the density
-\(32a^3/(3\pi)\) in (29). In higher dimensions (29) describes this
-specific family of cylinders.
+mean of \(|H_\perp|\) on the unit disk is \(4/(3\pi)\), giving the density
+\(32a^3/(3\pi)\) in \eqref{R37}. In higher dimensions \eqref{R37} describes the
+tilted tubes constructed above.
 
 \subsection{Constants in three dimensions}
-With natural logarithms the coefficients in (28) and (29) are
+With natural logarithms the coefficients in \eqref{R36} and \eqref{R37} are
 respectively
-\[
-     \boxed{\frac{\pi^3}{2}-\frac{8\pi}{3}},\qquad
-     \boxed{a^4\,\frac{4\pi}{5}(4\log 2-1)} . \tag{30}
-\]
+\begin{equation}\label{E30}
+\boxed{\frac{\pi^3}{2}-\frac{8\pi}{3}},\qquad
+     \boxed{a^4\,\frac{4\pi}{5}(4\log 2-1)} .
+\end{equation}
 Here are details to fix the normalizations. Write \(r=|y|\),
 \(t=|y+e_1|\), \(b=r+t>1\), \(d=r-t\in(-1,1)\).
 The squared chord of the unit directions is \((1-d^2)/(rt)\).
@@ -1069,9 +1458,76 @@ reciprocal squares and two telescoping series. In the second,
 \(d=\sin\theta\) and integration by parts reduce the first term to
 \(-\int_0^{\pi/2}\log\sin\theta\,d\theta=(\pi/2)\log 2\)
 by reflection and doubling, and the second to \(\pi/8\).
-Finally \(\fint_{B_1^3}|h'|^2\,dh=2/5\). This proves (30).
+Finally \(\fint_{B_1^3}|H_\perp|^2\,dH=2/5\). This proves \eqref{E30}.
 
-\subsection{Visibility and a bound in terms of the domain}
+\subsection{Sharpness of the oscillation threshold}
+
+The normalized variance integral in \eqref{R4} for \eqref{R33} is also bounded
+above and bounded away from zero on a ball meeting the axis at all
+small scales. The upper estimate follows from \(V_\rho^{p/2}\le J_\rho\)
+and \eqref{R37}, using a slightly larger compactly supported cutoff. For the
+lower estimate, at transverse distance \(\le\rho/10\) on a smaller
+axial interval use two coordinate subballs of radius \(\rho/10\)
+offset by \(\pm(\rho/2)e_1\) in the normal coordinates of \eqref{R33}.
+For small \(\rho\) they lie in \(B_\rho(x)\), have uniformly positive
+volume fractions and give transported vectors separated by at least
+\(c a\), by the metric asymptotics. Apply the double-average formula
+for variance. Thus bounded critical oscillation alone fails.
+The bound \(|\Delta v|\le C_a\min(1,\rho/r)\) for displacements at
+most \(\rho\) also gives \(O(\rho^m)\) for the integrated \(q\)-th
+increment moment for each \(q>m\). Dyadic summation gives all the
+subcritical \(W^{s,q}\) inputs with \(sq<m,\ q>m\), showing sharpness
+in the differentiability exponent in the stated fractional range.
+For fixed \(q>m+2\) the critical strong fractional implication is
+not asserted here.
+
+\section{Counting centers and complete manifolds}\label{global}
+\subsection{Visibility from a center}
+Assume the equivalent conditions of Theorem~\ref{main} throughout
+this section. The unit equation alone would give no count. In the
+Euclidean unit ball, for instance, take distance to the closure of
+\(\{(1-1/j)e_1:j\ge2\}\). This function has unit gradient almost
+everywhere by comparison along a nearest segment at differentiability
+points outside the closed set. Each isolated point is a local cone,
+and there are infinitely many. For the counting estimate assume also
+\(\Omega\Subset\operatorname{int}M\).
+Choose \(r_*>0\) with a uniform normal radius
+larger than \(4r_*\) over \(\overline\Omega\). For a center \(P\) take
+\[
+ U_P=\{x\in B_{r_*}(P):\text{ the short segment from }P\text{ to }x
+                                   \text{ lies in }\Omega\}.
+\]
+This is an open normal star since each included segment has positive
+clearance from the complement. Stars for distinct centers are disjoint.
+In fact an overlap point would be regular and its gradient would put
+the two centers on the same geodesic through it by \eqref{R3}. Their separation
+on that geodesic is less than \(2r_*\), so the segment joining them
+is the unique short one. The whole overlap would lie on that segment
+or its short continuation, which has empty interior. Hence
+\[
+                       \sum_{P\in\Sigma}|U_P|\le|\Omega|.
+\]
+Using a short radius here is essential. On the sphere distant centers
+can have overlapping radial regions.
+
+In particular \(\Sigma\) is finite on any relatively compact Lipschitz
+domain, uniformly over the solutions for the fixed domain and metric.
+Indeed there are \(0<H<r_*\) and \(c>0\) such that from each interior
+point the geodesic directions remaining inside up to time \(H\) have
+unit-sphere measure at least \(c\). To see this, take a finite cover
+of the boundary by smaller graph charts with margins. Above a graph
+of Lipschitz constant \(L\) choose a narrower cone of initial coordinate
+velocities with \(v_n-L|v'|\) uniformly positive on the metric unit
+sphere in that cone. Uniform metric comparison gives a positive
+angular measure. The displacement is \(t v+O(t^2)\) uniformly, so
+these rays stay above the graph for a common short time. The remaining
+interior compact set allows all directions after shortening \(H\).
+The polar volume density is uniformly at least \(t^{n-1}/2\) after
+one further shortening. Thus \(|U_P|\ge c H^n/(2n)\) and
+\(\#\Sigma\le 2n|\Omega|/(c H^n)\).
+
+\subsection{Euclidean visibility}
+In the flat case let \(U=\Omega\subset\mathbb R^n\).
 Ignat \cite[Proposition~7]{Iplane} proved finiteness in bounded planar
 Lipschitz domains by comparing cones. In all dimensions one can use the
 entire region visible from each center.
@@ -1083,15 +1539,15 @@ throughout \(V(P)\setminus\{P\}\). These open visibility sets for
 different centers are disjoint. An open overlap would force two
 distinct radial centers to determine the same lines on an open set,
 which is impossible off the line joining them. In particular
-\[
-                  \sum_{P\in\Sigma}|V(P)|\le |U|. \tag{31}
-\]
+\begin{equation}\label{E31}
+\sum_{P\in\Sigma}|V(P)|\le |U|.
+\end{equation}
 If every point is the vertex of an interior open cone of height \(H\)
 and half-angle \(\theta\in(0,\pi/2)\), this yields
-\[
-         \#\Sigma\le
-      \frac{n|U|}{\omega_{n-1}H^n(\tan\theta)^{n-1}}. \tag{32}
-\]
+\begin{equation}\label{E32}
+\#\Sigma\le
+      \frac{n|U|}{\omega_{n-1}H^n(\tan\theta)^{n-1}}.
+\end{equation}
 The cone here consists of slices of radius \(t\tan\theta\) for
 \(0<t<H\) at axial distance \(t\) from the vertex. Such a uniform
 choice exists on a bounded Lipschitz domain. Use finitely many smaller
@@ -1103,7 +1559,69 @@ its positive distance to the boundary. In particular the exceptional
 set is \emph{globally finite} on these domains even under the local
 hypotheses of Theorem~\ref{main}. This gives no boundary continuity assertion.
 
-\newpage
+\subsection{A global real potential}
+The local result for closed forms allows nonzero periods. We now
+need a single height function to compare distant points.
+
+\begin{corollary}[Complete manifolds]\label{complete}
+Suppose \(M=\Omega\) is connected, complete and without boundary.
+Let \(u\) be a global real potential satisfying the equivalent
+conditions of Theorem~\ref{main}.
+\begin{enumerate}
+\item If there are no centers, \(M\) is noncompact and foliated by
+complete minimizing gradient lines along which \(u\) increases at unit speed.
+\item If \(M\) is noncompact and has a center \(P\), reverse the sign
+of \(u\) if necessary to make \(P\) a local minimum. Then \(P\) is
+the unique center, \(\exp_P:T_PM\to M\) is a diffeomorphism, and
+\(u=u(P)+d_g(P,\cdot)\).
+\item If \(M\) is compact there are exactly two centers, a minimum
+\(P\) and a maximum \(Q\). All unit
+geodesics from \(P\) minimize up to the same distance \(D=d_g(P,Q)\)
+  and meet \(Q\) there. The exponential map is a diffeomorphism from
+  the open ball of radius \(D\) onto \(M\setminus\{Q\}\), and
+  \(u=u(P)+d_g(P,\cdot)=u(Q)-d_g(Q,\cdot)\).
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+The length inequality is now global. Complete calibrated lines
+in the regular case follow from continuation and completeness. With
+a center \(P\), choose the sign making it a local minimum. Every ray from \(P\) starts calibrated and continues until
+another center or forever. If some ray reaches \(Q\) at \(D\), it has
+minimized up to that time, and \eqref{R3} near \(Q\) must be the negative
+cone. The set of directions reaching \(Q\) at \(D\) is closed by
+geodesic dependence and open as well. For openness take a time
+\(D-\epsilon\) inside that cone and use compactness of the preceding
+regular subsegment away from an initial normal ball at \(P\).
+Nearby rays are calibrated up to \(D-\epsilon\) and end this part at
+distance exactly \(\epsilon\) from \(Q\) by the cone formula. Their
+directions are the gradient, hence they proceed to \(Q\). Every ray
+reaching \(Q\) at \(D\) is automatically calibrated by equality of
+the endpoint values, and has no interior center by \eqref{R16}.
+Connectedness of \(S^{n-1}\) proves the assertion for all directions.
+
+A minimizing geodesic from \(P\) to any point exists by completeness.
+It cannot pass through \(Q\) and remain minimizing, since the portion
+to \(Q\) could then be replaced by a different incoming direction,
+giving a minimizing broken path with a corner. Distinct incoming
+rays have distinct final velocities by uniqueness of the geodesic
+equation. Thus the whole manifold
+is covered by the closed radius-\(D\) ball under \(\exp_P\) and is
+compact in this case. Every point on the open rays is regular, so its
+gradient fixes the arriving direction and hence its unique minimizing
+ray by geodesic uniqueness. There is no conjugate point in the interior
+of a minimizing segment, by the second variation theorem. This gives
+the claimed diffeomorphism, and \(d_g(Q,x)=D-d_g(P,x)\) follows from
+the same rays and the triangle inequality. If no ray hits another
+center, all minimize forever. The identical uniqueness and nonconjugacy
+argument gives a pole, and the potential is unbounded. Finally compactness
+precludes the regular case by an extremum.
+\end{proof}
+In the regular case the field need not be parallel. For example,
+on \(\mathbb R\times S^{n-1}\) with metric
+  \(dt^2+e^{2t}g_{S^{n-1}}\), \(u=t\) has transverse Hessian equal
+  to the transverse metric. This metric is complete since bounded
+  length keeps \(t\) bounded and closed slabs are compact.
+
 \section{Limits of the regularity conclusion}\label{boundary}
 \subsection{A smooth strictly convex domain}
 Assume \(n\ge3\), write \(x=(y,z)\in\mathbb R^m\times\mathbb R\)
@@ -1111,7 +1629,7 @@ and put \(r=|y|\). Ignat \cite[\S4.2]{Iplane} discusses the loss of
 global Lipschitz continuity in the plane. Here even continuity up to
 the boundary and every global gain in the integrability exponent can
 fail simultaneously.
-Restrict the line example to a body touching the axis only at the origin. Set
+Restrict the Euclidean distance to a line to a body touching the axis only at the origin. Set
 \[
  \psi(z)=
  \begin{cases}
@@ -1176,7 +1694,6 @@ gives the limiting value \((\theta,0)\). Two choices already contradict
 continuity. An interior continuous representative must agree with the
 smooth field everywhere in the body.
 
-\newpage
 \subsection{Optimal regularity away from the singularities}
 Already in dimension two a Lipschitz field need not be \(C^1\)
 \cite[Proposition~1]{Iplane}. The following example works for all \(n\ge2\).
@@ -1191,15 +1708,365 @@ component has one-sided \(x_2\) derivatives 0 and \(1/(2+x_1)\) at
 the join. No representative is \(C^1\) across it. There is no vortex
 to remove.
 
-\section*{Verification}
-The accompanying script checks polynomial identities for the adjugate,
-cofactors and transport residual in dimensions two through five. It also
-checks selected rational examples and bounds the two constants in (30)
-by rational intervals. The estimates in arbitrary dimension, the limiting
-arguments and the classification are proved analytically above.
+\subsection{Small weak norms and subcritical exponents}
+In the flat model \eqref{R33} the coordinate change is the identity.
+This gives an exact distribution on the whole cylinder and shows
+that both the weak norm and the oscillation can be made small.
 
-\section*{Acknowledgments}
-The authors gratefully acknowledge the assistance of AI tools (Antigravity and Codex) in proof exploration, mathematical verification, and manuscript preparation. All mathematical statements, proofs, and conclusions have been independently verified by the authors, who take full responsibility for the content of this work.
+Write \(x=(y,z)\in\mathbb R^m\times\mathbb R\). For \(0<a\le1\) put
+\begin{equation}\label{E20}
+u_a=a|y|+\sqrt{1-a^2}\,z,\qquad
+   v_a=\left(a\frac y{|y|},\sqrt{1-a^2}\right).
+\end{equation}
+Then \(v_a=Du_a\) is a distributionally closed unit field. Every axis point
+is singular. One may take the cylinder \(|y|<1,\ |z|<1\), or all of space.
+For \(m\ge2\), excision of an axis tube gives a boundary term
+\(O(t^{m-1})\to0\) at radius \(t\). Its derivative has \(m-1\) nonzero
+eigenvalues \(a/|y|\), so \(v_a\in W^{1,q}_{\rm loc}\) for all
+\(1\le q<m\). On \(|y|<R,\ z\in I\) with \(I\) a finite interval,
+writing \(\omega_k=|B_1^k|\), the exact distribution is
+\begin{equation}\label{E21}
+|\{|Dv_a|>\lambda\}|=
+     |I|\omega_m\min\{R^m,(a\sqrt{m-1}/\lambda)^m\}.
+\end{equation}
+Opposite transverse cones at any point of the axis contain sets of
+positive volume with separated field values. Thus the discontinuity
+cannot be removed by changing representatives. For \(m\ge2\) the
+distribution formula on the unit cylinder gives
+\[
+ \sup_{\lambda>0}\lambda^m|\{|Dv_a|>\lambda\}|
+   =2\omega_m(a\sqrt{m-1})^m,\qquad
+ \|v_a-e_n\|_\infty^2=2(1-\sqrt{1-a^2}).
+\]
+The supremum equals the limit as \(\lambda\to\infty\). On a ball of radius
+\(R\) the same upper bound holds after division by \(R\), since the
+axial interval has length at most \(2R\).
+Thus for \(m\ge2\) a single choice of \(a>0\) makes both the weak \(L^m\) norm of the derivative and the uniform distance to a constant arbitrarily small without restoring rigidity. For \(m=1\) this example is a jump with a singular
+distributional derivative.
+\subsection{Fractional regularity and small oscillation}
+
+For a transverse displacement \(h'\) of length \(d\), the amplitude
+of the change is bounded by \(2a\min(1,d/|y|)\), by comparing normalized
+vectors. For any \(q>m\) its \(q\)-th power integrates on a bounded
+cylinder to at most \(C_q a^q d^m\), by splitting at \(d\).
+A transverse ball of radius \(d/8\) centered at \(-h'/2\) gives the
+matching lower bound inside a cylinder about the axis for small \(d\).
+The two vectors there point into opposite cones with angle bounded
+away from zero. Restricting to \(|h'|\ge|h|/2\) for the lower bound,
+we see that on a smaller cylinder meeting the axis the fractional
+seminorm near the diagonal is finite precisely when
+\[
+ \int_0^\epsilon r^{m-\sigma q-1}\,dr<\infty,\qquad
+ 0<\sigma<1,\quad q>m.
+\]
+For \eqref{R4} itself, if \(|y|\le\rho/8\), two subballs
+of radius \(\rho/8\) centered at \(x\pm(\rho/2)e_1\) inside \(B_\rho(x)\)
+give \(V_\rho(x)\ge c_n a^2\), using the double-average formula for
+variance. Thus \eqref{R4} and the normalized increment test have positive
+size comparable to \(a^p\) on an interior ball centered on the axis
+for all small radii.
+Indeed the tube has volume comparable to \(\rho^m\) in that ball,
+and the upper bound for increments applies uniformly to all balls in
+a fixed bounded cylinder.
+
+This excludes replacing zero liminf by boundedness or by a fixed small
+positive upper bound. It also proves sharpness of the fractional
+differentiability threshold at each fixed \(m<q\le m+2\). The field
+belongs locally to \(B^{m/q}_{q,\infty}\) and to \(W^{\sigma,q}\) for
+\(\sigma q<m\), by the increment integral, whereas at \(\sigma q=m\)
+Corollary~\ref{frac} gives rigidity for \(m<q\le m+2\).
+This argument does not address sufficiency at the critical exponent for \(q>m+2\).
+
+\subsection{Omitting a minor order}
+Fix \(1\le k\le m\), split \(x=(y,z)\in\mathbb R^k\times\mathbb R^{n-k}\)
+and take \(u=|y|\). The entire \((n-k)\)-plane is singular. Smooth
+by convolution at radius \(\delta\) in \(y\) only with a nonnegative
+radial probability kernel of compact support in the unit ball. These
+are smooth 1-Lipschitz approximants with uniform error at most \(\delta\).
+Orders \(j>k\) vanish by rank. On \(|y|\le2\delta\) the Hessian
+is \(O(1/\delta)\) so the order \(j<k\) contribution on a bounded ball
+is \(O(\delta^{k-j})\). For \(|y|>2\delta\) its size is at most
+\(C|y|^{-1}\), and the length defect is at most
+\(C\delta^2/|y|^2\) by variance. Dominated convergence applies for
+\(j<k\) by integrability of \(|y|^{-j}\). The order \(k\) term stays
+bounded, since the outer radial integral is bounded by a constant
+times \(\delta^2\int_{2\delta}^\infty r^{-3}\,dr\).
+
+The mass of \((1-|Du_\delta|^2)M_k(D^2u_\delta)\) per unit
+\(z\)-volume, integrated over all transverse space, is
+\begin{equation}\label{E22}
+\int_{B_1^k}(1-|b|^2)\,db
+                      =\frac{2\omega_k}{k+2}.
+\end{equation}
+Indeed the radial convolution is convex. Its radial derivative
+\(t(r)\) is nondecreasing, with \(t(0)=0\) and \(t(r)\to1\) as \(r\to\infty\).
+The only order \(k\) minor is \(t'(r)(t(r)/r)^{k-1}\).
+Integrate \(k\omega_k(1-t^2)t't^{k-1}\) using the primitive \(\omega_k(t^k-kt^{k+2}/(k+2))\), valid also for \(k=1\). This constant concerns the stated smoothing.
+The local implication \(4\Rightarrow1\) rules out convergence of the
+\emph{sum} to zero along any locally uniformly convergent smooth
+approximants on a ball meeting the plane. Even an infimum of limiting costs
+equal to zero there would yield such a sequence by a diagonal choice
+on nested compact subballs. No assertion of optimality of \eqref{E22} for
+arbitrary approximants is made.
+
+One can also see the missing order directly with
+\(f_\epsilon=(|y|^2+\epsilon^2)^{1/2}\). Its transverse eigenvalues
+are \(\epsilon^2/f_\epsilon^3\) in the radial direction and
+\(1/f_\epsilon\) in the other \(k-1\) directions. Thus
+\[
+ (1-|Df_\epsilon|^2)M_k(D^2 f_\epsilon)
+       =\frac{\epsilon^4}{(|y|^2+\epsilon^2)^{(k+4)/2}} .
+\]
+The substitution \(y=\epsilon Y\) retains a positive finite mass.
+Lower orders tend to zero after weighting by the defect, by domination
+with \(C|y|^{-j}\) for \(j<k\). Higher orders vanish identically.
+
+\clearpage
+\appendix
+\section{Euclidean transport by adjugates}\label{flat}
+\renewcommand{\theequation}{A.\arabic{equation}}
+\setcounter{equation}{0}
+In a Euclidean ball the shear cancellation underlying \eqref{R19} has a
+second proof. Its advantage is that all cancellations reduce to
+identities between minors. We give the argument to isolate the step
+that the Jacobi correction replaces in a variable metric.
+
+Write \(u_\nu=f_\nu\), \(w_\nu=Du_\nu\),
+\(A_\nu=D^2u_\nu\), \(q_\nu=(|w_\nu|^2-1)/2\), and let \(D=D_B\)
+and \(O=B\setminus D\) be as in Section~\ref{projection}.
+We work in \(n\ge3\). The aim is to prove that on \(O\) the
+trace-free tangential part of \(A_\nu\) tends to zero when paired
+with smooth functions of position, gradient and potential.
+A derivative along \(w_\nu\) brings in a quadratic Hessian term. For
+minors of order \(r\) this will produce minors of order \(r+1\),
+and a cofactor cancellation will stop the process at \(r=m\).
+
+\subsection{A residual estimate}
+Suppress the index \(\nu\) on smooth quantities. Write
+\(f=u_\nu,\ w=Df,\ A=D^2f,\ q=(|w|^2-1)/2\), \(h=\operatorname{tr} A\), \(\beta=Aw=\nabla q\), and set
+\[
+ \Phi[f]\big(x\big)=\Phi(x,w(x),f(x)),\qquad
+ L=z\cdot\nabla_x+\partial_t\quad\text{on }(x,z,t)\in B\times\mathbb R^n\times\mathbb R .
+\]
+All tests are smooth and compactly supported. Brackets will often be
+suppressed. A test independent of \(t\) may be cut off at large \(|t|\)
+on the spatial compact in question, since \(u_\nu\to u\) locally uniformly.
+
+\begin{lemma}\label{resid}
+For an order \(r\) minor \(C=C(A)\), \(1\le r\le m-1\), let
+\(P_{ij}=\partial C/\partial A_{ij}\), taking the matrix variables as
+independent \emph{before} substituting the symmetric Hessian. We sum
+repeated differentiation and contraction indices. The colon denotes
+the Frobenius inner product. Then
+\begin{equation}\label{E7}
+\left|\int_B \big[C\, (L\Phi)[f]+(h C-P:A^2)\Phi[f]\big]\,dx\right|
+ \le C_\Phi\int_K |q|\sum_{j=0}^{r+1}M_j(A)\,dx.
+\end{equation}
+Here \(K\Subset B\) contains the spatial projection of the support. The constant
+can be taken uniform for tests in a fixed compact set with bounded
+\(C^2\) norms. The bounds on \(z\) apply only on the test support.
+\end{lemma}
+\begin{proof}
+For a smooth gradient, ordinary differentiation gives
+\[
+ (w\cdot\nabla)A=D^2 q-A^2,\qquad
+ w\cdot\nabla\Phi[f]=(L\Phi)[f]+\beta_i\Phi_{z_i}[f]+2q\Phi_t[f].
+\]
+Both divergences of \(P\) vanish,
+\(\partial_jP_{ij}=0\) and \(\partial_iP_{ij}=0\).
+For the first identity expand the determinant in a fixed row.
+Differentiating a remaining row gives two terms of opposite sign for
+each interchange of its column and the removed column, since mixed
+derivatives commute. For the second apply the same argument to the
+transpose minor, using \(A=A^T=D^2 f\).
+
+Integrate \(\operatorname{div}(w C\Phi[f])\). In the resulting term
+\(-P_{ij}\partial_j\beta_i\,\Phi[f]\) integrate by parts once.
+The integral inside the absolute value in \eqref{E7} equals
+\begin{equation}\label{E8}
+\int_B (\beta_i G_i-2q C\Phi_t)\,dx
+     =-\int_B q\,(\partial_iG_i+2 C\Phi_t)\,dx,
+\end{equation}
+where every test derivative is evaluated at \((x,w,f)\) and
+\[
+ G_i=P_{ij}(\Phi_{x_j}+w_j\Phi_t)+B_{ik}\Phi_{z_k},\qquad
+ B_{ik}=P_{ij}A_{kj}-C\delta_{ik}.
+\]
+There is no third derivative in the last integral. In fact
+\[
+ \partial_i B_{ik}=P_{ij}\partial_i A_{kj}-\partial_k C
+                  =P_{ij}\partial_k A_{ij}-\partial_k C=0.
+\]
+To see all the remaining contractions, set \(T_j=\partial_{x_j}+z_j\partial_t\)
+on the test variables. Evaluating at \((x,w,f)\) after differentiation gives
+\[
+\begin{aligned}
+ \partial_iG_i={}& P_{ij}T_iT_j\Phi+rC\Phi_t
+      +P_{ij}A_{\ell i}T_j\Phi_{z_\ell}\\
+ &{}+B_{ik}T_i\Phi_{z_k}+B_{ik}A_{\ell i}\Phi_{z_k z_\ell}.
+\end{aligned}
+\]
+Here \(P\) consists of signed minors of order \(r-1\), with zeros allowed.
+  The contractions \(P_{ij}A_{kj}\) and \(P_{ij}A_{\ell i}\)
+  (sum in \(j\) and \(i\), respectively) replace one row or one column
+  in \(C\), using symmetry in the column case.
+  Differentiating \(w_j\) gives \(P:A^T=rC\).
+The only possible order \(r+1\) contraction comes from differentiating
+  \(\Phi_{z_k}\) in the field variable. If \(C=\det A_{I,J}\), it is
+  \begin{equation}\label{E9}
+\sum_i B_{ik}A_{\ell i}
+      =-\det\begin{pmatrix} A_{I,J}& A_{I,\ell}\\
+                              A_{k,J}& A_{k\ell}\end{pmatrix}.
+\end{equation}
+  Expansion in the last row and column proves the formula, also for
+  repeated rows or columns.
+
+All remaining factors are bounded on the test support. This proves \eqref{E7}.
+\end{proof}
+
+\subsection{The adjugate recurrence}
+To remove the trace term at every order we use the same matrix
+test against all coefficients of one polynomial.
+Write
+\[
+ \det(I+\tau A)=\sum_{r=0}^n e_r(A)\tau^r,\qquad
+ \operatorname{adj}(I+\tau A)=\sum_{r=0}^{m} C_r(A)\tau^r .
+\]
+The entries of \(C_r\) are linear combinations of order \(r\) minors.
+For symmetric \(A\) one has
+\begin{equation}\label{E10}
+h C_r-D C_r(A)[A^2]=e_{r+1}I+r C_{r+1}
+                 \quad (0\le r<m).
+\end{equation}
+Let \(a_1,\ldots,a_n\) be the eigenvalues of \(A\). On the \(i\)-th diagonal in an eigenbasis \(C_r\) is the elementary
+symmetric function of order \(r\) omitting \(a_i\). In its product with
+\(h\), subtracting the derivative removes the terms where the added
+variable repeats an existing one. What remains is
+\(a_i e_r(a_{\widehat i})+(r+1)e_{r+1}(a_{\widehat i})\).
+This is \eqref{E10}, with no division by eigenvalue differences.
+
+Let \(S(z)\) be any smooth symmetric matrix supported in an annulus about
+the sphere, with \(S(z)z=0\) and \(\operatorname{tr}S(z)=0\). Put
+\[
+ F_{r,\nu}(\Phi)=\int_B C_r(A_\nu):S(w_\nu)\,\Phi[u_\nu]\,dx .
+\]
+Applying \eqref{E7} componentwise to \(S_{ij}\Phi\), using \(LS_{ij}=0\),
+\eqref{E10} and \eqref{R7}, gives
+\begin{equation}\label{E11}
+F_{r,\nu}(L\Phi)+r F_{r+1,\nu}(\Phi)=o(1),\qquad 1\le r<m.
+\end{equation}
+The error is uniform on bounded test families as in \eqref{E7}. To close the system it remains to prove
+\begin{equation}\label{E12}
+F_{m,\nu}(\Phi)=o(1).
+\end{equation}
+
+Write \(J=C_m=\operatorname{adj} A\). For \(i\ne k\),
+let \(D_{ikc}\) be the cofactor with row \(i\) and column \(c\) removed,
+including the sign \((-1)^{i+c}\), with row \(k\) of the original
+matrix replaced by \(\nabla q^T\) before taking that cofactor. Set
+\(D_{iic}=0\). Since \(\nabla q^T=w^TA\), multilinearity gives
+\[
+             D_{ikc}=w_k J_{ci}-w_i J_{ck}.
+\]
+Indeed the only surviving rows of the combination are \(k\) and
+\(i\). Reordering the row \(i\) into its usual position and changing
+the removed-row sign gives the minus sign. Therefore
+\[
+       J:S(w)=\frac{1}{|w|^2}
+                 \sum_{i,k,c}w_k S_{ic}(w)D_{ikc}
+\]
+on the annulus, by symmetry and \(S(w)w=0\). Extend the coefficients
+by zero near the origin. Expand a replaced determinant in its new
+row as \(\partial_j q\,H_j\). We have \(\partial_j H_j=0\) by the
+row cancellation above. With any smooth coefficient \(a(x,w,f)\)
+from the contraction and test, integration by parts gives
+\(-q H_j\partial_j(a[f])\) in the integral. The explicit \(x\) and
+\(t\) derivatives cost at most \(C|q|M_{m-1}\) on the support,
+and each \(H_j\partial_j w_b\) summed in \(j\) is a signed minor
+of order \(m\) or zero by row expansion. Equation \eqref{R7} proves \eqref{E12}
+uniformly for bounded test families. This also explains the last
+order in \eqref{R5}.
+
+\subsection{Translation away from the graph}
+Recall that \(x\in O\) precisely when for each \(z\in S^{n-1}\) there is
+an \(a_*\in\mathbb R\) such that
+\begin{equation}\label{E13}
+x+a_*z\in B,\qquad u(x+a_*z)\ne u(x)+a_* .
+\end{equation}
+\begin{lemma}[Localization]\label{loc}
+For each fixed tangential trace-free test \(S\) as above,
+\begin{equation}\label{E14}
+F_{r,\nu}(\Phi)\longrightarrow0 \quad(1\le r\le m-1)
+   \quad\text{if the spatial support lies in } O=B\setminus D .
+\end{equation}
+\end{lemma}
+\begin{proof}
+First, a test away from \(|z|=1\) gives \(o(1)\) by \eqref{R7}, since on
+its support \(|q_\nu|\) is bounded below at evaluation. A test away from
+\(t=u(x)\) eventually gives zero by locally uniform convergence.
+Both statements apply on sufficiently small neighborhoods of individual
+points outside the indicated sets.
+
+Now fix \((x_0,z_0,u(x_0))\) over \(O\) with \(|z_0|=1\).
+Choose \(a_*\) as in \eqref{E13}. The entire segment from \(x_0\) to
+\(x_0+a_*z_0\) lies in \(B\). For a test supported sufficiently near
+the triple, let
+\[
+           \Phi_a(x,z,t)=\Phi(x-a z,z,t-a).
+\]
+All spatial supports for \(a\) between \(0\) and \(a_*\) stay in a
+common compact subset of \(B\), and the final support is disjoint
+from the graph by a positive margin. Define \(Y_{r,\nu}(a)=F_{r,\nu}(\Phi_a)\).
+As \(\partial_a\Phi_a=-L\Phi_a\), \eqref{E11} gives
+\[
+  Y'_{r,\nu}(a)=rY_{r+1,\nu}(a)+o(1),\qquad Y_{r,\nu}(a_*)=0
+                      \quad\text{for large }\nu .
+\]
+The supports may cross \(D\), since \eqref{E11} and \eqref{E12} hold on all of \(B\).
+The translated tests have uniformly bounded \(C^2\) norms on the
+closed interval with endpoints \(0,a_*\). Hence for either sign of \(a_*\),
+\[
+ \sup_a|Y_{r,\nu}(a)|\le |a_*|
+ \left(r\sup_a|Y_{r+1,\nu}(a)|+o(1)\right).
+\]
+Starting with \eqref{E12} and descending to \(r=1\) gives convergence to zero.
+A finite partition of unity on the original test support proves \eqref{E14}. No convergence of the individual minors on \(D\) has been used.
+\end{proof}
+Since \(C_1=h I-A\), the case \(r=1\) says that
+\begin{equation}\label{E15}
+\int_B A_\nu:S(w_\nu)\,\Phi[u_\nu]\,dx\longrightarrow0
+                \quad\text{over }O.
+\end{equation}
+For \(n=2\) the identity holds on the entire ball, with \(O=B\) in \eqref{E15}. Every symmetric trace-free
+matrix tangent to a nonzero \(z\) in dimension two is zero, so this
+case needs no transport system.
+
+For a general transverse shear test in \eqref{R10}, expand in a fixed
+basis of symmetric matrices and project each basis element onto the
+trace-free part on \(z^\perp\). Extend these projections radially
+in an annulus and absorb the scalar coefficients and \(\chi/r\)
+into \(\Phi\) in \eqref{E15}. This gives zero shear in \eqref{R19}. In a
+constant frame the remaining frame terms also vanish. Thus the
+Euclidean entropy equations on \(O\) are homogeneous before any
+rescaling.
+
+\section*{Verification}
+The accompanying Python script compares polynomial coefficients in the
+adjugate and divergence identities of Appendix~\ref{flat} for
+\(2\le n\le5\). It tests the exterior commutator for \(1\le m\le7\).
+For polynomial curvature data with \(1\le m\le4\) it compares Jacobi
+and Riccati expansions and checks eight coefficients of \eqref{R13} for
+each orientation. These checks concern the signed kernel and the
+diagonal coefficient \((-\sigma)^m m!\). The overall factor
+\(\sigma\) in \eqref{R12} cancels from \eqref{R13} and is justified by pullback
+in the proof of Proposition~\ref{escape}. Further rational tests
+cover the entropy flux in constant frames, the warped Hessian and
+selected examples. Series bounds check the two constants in \eqref{E30}
+at unit amplitude. The transport estimates, compactness, classification
+and function space arguments are analytic.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
 
 \small
 \begin{thebibliography}{9}
